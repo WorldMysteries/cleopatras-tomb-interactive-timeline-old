@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Гробница Клеопатры — интерактивное дело</title>
+<meta name="description" content="Интерактивная хронология поисков гробницы Клеопатры VII: события, версии, улики, персонажи и источники.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Egyptian+Hieroglyphs&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0912;--bg2:#12101c;--bg3:#1a1726;
+  --panel:rgba(255,255,255,.035);--panel2:rgba(255,255,255,.06);
+  --line:rgba(217,178,95,.22);--line2:rgba(217,178,95,.45);
+  --gold:#d9b25f;--gold2:#f3d58c;--gold3:#a8812f;
+  --papyrus:#efe2c4;--papyrus2:#e2d0a6;--ink:#2a2116;
+  --text:#ece6d6;--muted:#a49e90;--dim:#6f6a60;
+  --red:#c9583d;--lapis:#3a5bb8;--teal:#3fb8a7;
+  --c-life:#d9b25f;--c-death:#d0583f;--c-sources:#e6d3a3;--c-oblivion:#8193d4;--c-search:#3fb8a7;--c-finds:#9fd36a;
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --glyph:"Noto Sans Egyptian Hieroglyphs","Segoe UI Historic",serif;
+  --radius:16px;--nav-h:68px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);color:var(--text);background:var(--bg);line-height:1.6;min-height:100vh;overflow-x:hidden;
+  background-image:
+    radial-gradient(1200px 600px at 85% -10%,rgba(58,91,184,.18),transparent 60%),
+    radial-gradient(900px 500px at -10% 20%,rgba(217,178,95,.08),transparent 60%),
+    radial-gradient(800px 600px at 50% 120%,rgba(63,184,167,.07),transparent 60%);
+  background-attachment:fixed;
+}
+body::before{ /* тонкий «папирусный» шум */
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.05;
+  background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.5) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(255,255,255,.3) 0 1px,transparent 1px 4px);
+}
+a{color:var(--gold2);text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
+input{font:inherit;color:inherit}
+::selection{background:rgba(217,178,95,.35)}
+.glyph{font-family:var(--glyph);font-weight:400;line-height:1}
+.mono{font-family:var(--mono)}
+.container{width:min(1240px,92vw);margin:0 auto;position:relative;z-index:1}
+
+/* ---------- NAV ---------- */
+.nav{position:sticky;top:0;z-index:50;height:var(--nav-h);display:flex;align-items:center;
+  background:rgba(10,9,18,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .container{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--text)}
+.brand-mark{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:22px;color:var(--bg);
+  background:radial-gradient(circle at 30% 30%,var(--gold2),var(--gold3));box-shadow:0 0 22px rgba(217,178,95,.35)}
+.brand-mark::before{content:"\132F9";font-family:var(--glyph)}
+.brand b{font-family:var(--serif);font-size:1.35rem;font-weight:700;letter-spacing:.02em;display:block;line-height:1.05}
+.brand small{font-family:var(--mono);font-size:.66rem;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{display:block;padding:8px 13px;border-radius:999px;color:var(--muted);font-size:.9rem;font-weight:500;transition:.25s}
+.nav-links a:hover{color:var(--text);background:var(--panel2)}
+.nav-links a.active{color:var(--bg);background:linear-gradient(135deg,var(--gold2),var(--gold))}
+.burger{display:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);position:relative}
+.burger span,.burger::before,.burger::after{content:"";position:absolute;left:11px;right:11px;height:2px;background:var(--gold2);transition:.3s}
+.burger::before{top:13px}.burger span{top:20px}.burger::after{top:27px}
+.nav.open .burger::before{transform:translateY(7px) rotate(45deg)}
+.nav.open .burger span{opacity:0}
+.nav.open .burger::after{transform:translateY(-7px) rotate(-45deg)}
+
+/* ---------- PAGES ---------- */
+.page{display:none;position:relative;z-index:1;padding:46px 0 90px;animation:pageIn .6s ease both}
+.page.active{display:block}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.page-head{margin-bottom:34px}
+.kicker{font-family:var(--mono);font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:inline-flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:28px;height:1px;background:var(--gold)}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.08;letter-spacing:.005em}
+.page-head h2{font-size:clamp(2.2rem,4.6vw,3.6rem);margin:10px 0 12px}
+.page-head p{color:var(--muted);max-width:760px;font-size:1.04rem}
+.gold-text{background:linear-gradient(120deg,var(--gold2),var(--gold) 45%,#fff1c7 55%,var(--gold3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;font-weight:600;font-size:.95rem;transition:.25s;border:1px solid transparent}
+.btn-gold{color:#1b1408;background:linear-gradient(135deg,var(--gold2),var(--gold));box-shadow:0 10px 30px -10px rgba(217,178,95,.6)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 16px 36px -10px rgba(217,178,95,.75)}
+.btn-ghost{border-color:var(--line2);color:var(--text)}
+.btn-ghost:hover{background:var(--panel2);border-color:var(--gold)}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);font-size:.84rem;color:var(--muted);transition:.2s;background:var(--panel);white-space:nowrap}
+.chip:hover{color:var(--text);border-color:var(--line2)}
+.chip.active{color:#160f05;background:var(--gold);border-color:var(--gold)}
+.chip i{width:9px;height:9px;border-radius:50%;display:inline-block;background:var(--c,var(--gold))}
+.chip.active i{box-shadow:0 0 0 2px rgba(0,0,0,.25)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- HOME ---------- */
+.hero{position:relative;min-height:calc(100vh - var(--nav-h));display:flex;align-items:center;margin-top:-46px;padding:60px 0;overflow:hidden}
+#dust{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:50px;align-items:center;position:relative;z-index:1}
+.case-stamp{display:inline-block;font-family:var(--mono);font-size:.8rem;letter-spacing:.18em;color:var(--red);border:2px solid var(--red);padding:6px 14px;border-radius:6px;transform:rotate(-3deg);margin-bottom:22px;text-transform:uppercase;box-shadow:inset 0 0 0 1px rgba(201,88,61,.35)}
+.hero h1{font-size:clamp(3rem,7.5vw,6.4rem);margin-bottom:18px}
+.hero h1 em{font-style:italic;font-weight:500;display:block;font-size:.5em;color:var(--muted);margin-top:8px}
+.hero-lead{font-size:1.15rem;color:#cfc8b7;max-width:620px;margin-bottom:30px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:38px}
+.lost-counter{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.lost-counter strong{font-family:var(--serif);font-size:3.4rem;line-height:1;color:var(--gold2)}
+.lost-counter span{color:var(--muted);font-size:.95rem;max-width:280px}
+.cartouche-wrap{display:flex;flex-direction:column;align-items:center;gap:16px}
+.cartouche{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:34px 26px 40px;border:3px solid var(--gold);border-radius:999px;
+  background:linear-gradient(180deg,rgba(217,178,95,.12),rgba(217,178,95,.02));box-shadow:0 0 60px rgba(217,178,95,.18),inset 0 0 30px rgba(217,178,95,.08);animation:float 6s ease-in-out infinite}
+.cartouche::after{content:"";position:absolute;bottom:-18px;left:12%;right:12%;height:7px;background:var(--gold);border-radius:4px}
+.cartouche span{font-family:var(--glyph);font-size:2.5rem;color:var(--gold2);text-shadow:0 0 18px rgba(243,213,140,.45);opacity:0;transform:translateY(8px);animation:glyphIn .6s ease forwards}
+.cartouche-cap{font-family:var(--mono);font-size:.72rem;color:var(--muted);letter-spacing:.16em;text-transform:uppercase;text-align:center;margin-top:14px}
+@keyframes glyphIn{to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.epigraph{margin:70px auto 0;max-width:820px;text-align:center;font-family:var(--serif);font-size:clamp(1.5rem,3vw,2.2rem);font-style:italic;color:var(--papyrus)}
+.epigraph cite{display:block;font-family:var(--mono);font-style:normal;font-size:.78rem;letter-spacing:.2em;color:var(--gold);margin-top:14px;text-transform:uppercase}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:60px 0}
+.stat{padding:24px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:radial-gradient(rgba(217,178,95,.16),transparent 70%)}
+.stat b{font-family:var(--serif);font-size:2.6rem;color:var(--gold2);display:block;line-height:1}
+.stat span{color:var(--muted);font-size:.9rem}
+.section-title{font-size:clamp(1.8rem,3.4vw,2.6rem);margin-bottom:22px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tile{position:relative;padding:28px;border-radius:var(--radius);border:1px solid var(--line);background:linear-gradient(160deg,var(--panel2),transparent);transition:.35s;overflow:hidden;color:var(--text);display:block}
+.tile:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 24px 50px -24px rgba(217,178,95,.45)}
+.tile .glyph{font-size:2.4rem;color:var(--gold);display:block;margin-bottom:14px}
+.tile h3{font-size:1.6rem;margin-bottom:6px}
+.tile p{color:var(--muted);font-size:.93rem}
+.tile .go{position:absolute;right:22px;bottom:20px;color:var(--gold);transition:.3s}
+.tile:hover .go{transform:translateX(5px)}
+
+/* ---------- TIMELINE ---------- */
+.tl-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.tl-filters{display:flex;flex-wrap:wrap;gap:8px}
+.tl-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.search{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel)}
+.search input{background:none;border:none;outline:none;width:170px;font-size:.9rem}
+.search:focus-within{border-color:var(--gold)}
+.icon-btn{height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);display:inline-flex;align-items:center;gap:8px;font-size:.86rem;color:var(--muted);transition:.2s}
+.icon-btn:hover{color:var(--text);border-color:var(--gold)}
+.icon-btn.on{color:#160f05;background:var(--gold);border-color:var(--gold)}
+.tl-status{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:10px;flex-wrap:wrap}
+.tl-now{font-family:var(--mono);font-size:.82rem;color:var(--muted)}
+.tl-now b{font-family:var(--serif);font-size:1.7rem;color:var(--gold2);margin-left:8px;font-weight:700}
+.tl-hint{font-size:.8rem;color:var(--dim)}
+.tl{position:relative}
+.tl-viewport{position:relative;height:590px;overflow-x:auto;overflow-y:hidden;cursor:grab;scrollbar-width:none;border-radius:20px;border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,255,255,.015),rgba(255,255,255,.035) 50%,rgba(255,255,255,.015));
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.tl-viewport::-webkit-scrollbar{display:none}
+.tl-viewport.dragging{cursor:grabbing}
+.tl-viewport.dragging .tl-card{pointer-events:none}
+.tl-track{position:relative;display:flex;height:100%;padding:0 90px;width:max-content}
+.tl-track::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;transform:translateY(-50%);
+  background:linear-gradient(90deg,transparent,var(--gold) 3%,var(--gold) 97%,transparent);box-shadow:0 0 14px rgba(217,178,95,.5)}
+.tl-item{position:relative;width:300px;flex:0 0 auto;height:100%}
+.tl-node{position:absolute;left:50%;top:50%;width:22px;height:22px;transform:translate(-50%,-50%) rotate(45deg);background:var(--bg);border:2px solid var(--c);z-index:2;transition:.3s;box-shadow:0 0 0 5px rgba(10,9,18,.9)}
+.tl-node::after{content:"";position:absolute;inset:4px;background:var(--c);opacity:.85}
+.tl-item:hover .tl-node,.tl-item.current .tl-node{transform:translate(-50%,-50%) rotate(225deg) scale(1.25);box-shadow:0 0 0 5px rgba(10,9,18,.9),0 0 22px var(--c)}
+.tl-date{position:absolute;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:.78rem;color:var(--c);white-space:nowrap;letter-spacing:.06em;font-weight:600}
+.tl-item.up .tl-date{top:calc(50% + 20px)}
+.tl-item.down .tl-date{bottom:calc(50% + 20px)}
+.tl-card{position:absolute;left:14px;right:14px;text-align:left;padding:18px 18px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.08);
+  background:linear-gradient(165deg,rgba(30,27,42,.96),rgba(18,16,28,.96));transition:transform .35s,border-color .35s,box-shadow .35s;overflow:hidden}
+.tl-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c)}
+.tl-item::after{content:"";position:absolute;left:50%;width:1px;height:34px;opacity:.7;z-index:1}
+.tl-item.up::after{bottom:calc(50% + 12px);background:linear-gradient(0deg,var(--c),transparent)}
+.tl-item.down::after{top:calc(50% + 12px);background:linear-gradient(180deg,var(--c),transparent)}
+.tl-item.up .tl-card{bottom:calc(50% + 46px)}
+.tl-item.down .tl-card{top:calc(50% + 46px)}
+.tl-card:hover,.tl-item.current .tl-card{border-color:var(--c);box-shadow:0 20px 40px -20px var(--c);transform:translateY(-4px)}
+.tl-item.down .tl-card:hover,.tl-item.down.current .tl-card{transform:translateY(4px)}
+.tl-item.pulse .tl-card{animation:pulse 1.4s ease}
+@keyframes pulse{0%{box-shadow:0 0 0 0 var(--c)}100%{box-shadow:0 0 0 18px transparent}}
+.tl-card .cat{font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--c);display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.tl-card .cat .glyph{font-size:1.25rem;opacity:.9}
+.tl-card h3{font-size:1.38rem;margin-bottom:6px;color:var(--text)}
+.tl-card p{font-size:.86rem;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tl-card .more{display:inline-flex;margin-top:10px;font-size:.78rem;font-weight:600;color:var(--c);gap:6px;align-items:center}
+.cred{display:inline-flex;gap:3px}
+.cred i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.15)}
+.cred i.on{background:var(--c,var(--gold))}
+.tl-era{position:relative;width:210px;flex:0 0 auto;height:100%;display:flex;align-items:center;justify-content:center}
+.tl-era div{position:relative;z-index:2;text-align:center;padding:16px 18px;border-radius:14px;background:var(--bg2);border:1px dashed var(--c);max-width:180px}
+.tl-era .glyph{font-size:2rem;color:var(--c);display:block;margin-bottom:6px}
+.tl-era b{font-family:var(--serif);font-size:1.3rem;display:block;line-height:1.1}
+.tl-era small{font-family:var(--mono);font-size:.68rem;color:var(--muted);letter-spacing:.1em}
+.tl-gap{position:relative;width:120px;flex:0 0 auto;height:100%}
+.tl-gap::before{content:"";position:absolute;left:10px;right:10px;top:50%;height:8px;transform:translateY(-50%);background:repeating-linear-gradient(90deg,var(--bg) 0 6px,transparent 6px 12px);z-index:1}
+.tl-gap span{position:absolute;left:50%;top:calc(50% + 16px);transform:translateX(-50%);font-family:var(--mono);font-size:.7rem;color:var(--dim);white-space:nowrap;text-align:center}
+.tl-empty{display:none;padding:80px 20px;text-align:center;color:var(--muted)}
+.tl-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:50px;height:50px;border-radius:50%;background:rgba(18,16,28,.9);border:1px solid var(--line2);color:var(--gold2);font-size:1.3rem;display:grid;place-items:center;transition:.25s}
+.tl-arrow:hover{background:var(--gold);color:#160f05}
+.tl-arrow.prev{left:-6px}.tl-arrow.next{right:-6px}
+.scrub{position:relative;margin-top:18px;height:46px;user-select:none}
+.scrub-bar{position:absolute;left:0;right:0;top:12px;height:10px;border-radius:999px;display:flex;overflow:hidden;background:var(--panel2);cursor:pointer}
+.scrub-bar div{height:100%;opacity:.55;transition:opacity .2s}
+.scrub-bar div:hover{opacity:.9}
+.scrub-thumb{position:absolute;top:6px;height:22px;border-radius:999px;border:2px solid var(--gold2);background:rgba(243,213,140,.15);box-shadow:0 0 18px rgba(243,213,140,.4);cursor:grab;min-width:30px}
+.scrub-labels{position:absolute;left:0;right:0;top:30px;display:flex;font-family:var(--mono);font-size:.62rem;color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
+.scrub-labels span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding-right:6px}
+/* вертикальный режим */
+.tl.vertical .tl-viewport{height:auto;overflow:visible;cursor:default;-webkit-mask-image:none;mask-image:none;border:none;background:none}
+.tl.vertical .tl-track{flex-direction:column;width:100%;height:auto;padding:30px 0}
+.tl.vertical .tl-track::before{left:50%;right:auto;top:0;bottom:0;width:2px;height:auto;transform:translateX(-50%);background:linear-gradient(180deg,transparent,var(--gold) 2%,var(--gold) 98%,transparent)}
+.tl.vertical .tl-item{width:100%;height:auto;min-height:150px;padding:10px 0}
+.tl.vertical .tl-node{top:42px}
+.tl.vertical .tl-date{top:34px!important;bottom:auto!important;transform:none}
+.tl.vertical .tl-item.up .tl-date{left:calc(50% + 26px)}
+.tl.vertical .tl-item.down .tl-date{left:auto;right:calc(50% + 26px)}
+.tl.vertical .tl-card{position:relative;left:auto;right:auto;top:auto!important;bottom:auto!important;width:calc(50% - 50px)}
+.tl.vertical .tl-item.up .tl-card{margin-right:auto}
+.tl.vertical .tl-item.down .tl-card{margin-left:auto}
+.tl.vertical .tl-item::after{display:none}
+.tl.vertical .tl-item .tl-card{opacity:0;transform:translateY(30px)}
+.tl.vertical .tl-item.in .tl-card{opacity:1;transform:none;transition:opacity .7s,transform .7s,border-color .3s}
+.tl.vertical .tl-era,.tl.vertical .tl-gap{width:100%;height:auto;min-height:120px}
+.tl.vertical .tl-gap::before{left:50%;right:auto;top:10px;bottom:10px;width:8px;height:auto;transform:translateX(-50%);background:repeating-linear-gradient(180deg,var(--bg) 0 6px,transparent 6px 12px)}
+.tl.vertical .tl-gap span{left:calc(50% + 20px);top:50%;transform:translateY(-50%)}
+.tl.vertical .tl-arrow,.tl.vertical ~ .scrub{display:none}
+
+/* ---------- MODAL ---------- */
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:rgba(5,4,10,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .35s}
+.modal.open{opacity:1;pointer-events:auto}
+.modal-box{position:relative;width:min(920px,100%);max-height:90vh;overflow:auto;border-radius:22px;border:1px solid var(--line2);background:linear-gradient(170deg,#1b1828,#0f0d17);box-shadow:0 40px 120px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.03);transform:translateY(26px) scale(.96);transition:transform .45s cubic-bezier(.2,.9,.3,1.2);scrollbar-width:thin;scrollbar-color:var(--gold3) transparent}
+.modal.open .modal-box{transform:none}
+.modal-close{position:absolute;top:14px;right:14px;z-index:5;width:42px;height:42px;border-radius:50%;background:rgba(0,0,0,.45);border:1px solid var(--line2);color:var(--gold2);font-size:1.3rem;transition:.2s}
+.modal-close:hover{background:var(--gold);color:#160f05;transform:rotate(90deg)}
+.m-hero{position:relative;padding:38px 38px 30px;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(600px 220px at 85% 0%,color-mix(in srgb,var(--c) 30%,transparent),transparent 70%)}
+.m-hero .bigglyph{position:absolute;right:30px;bottom:-30px;font-family:var(--glyph);font-size:11rem;color:var(--c);opacity:.13;line-height:1;pointer-events:none}
+.m-date{font-family:var(--mono);color:var(--c);font-size:.9rem;letter-spacing:.1em;font-weight:600}
+.m-hero h2{font-size:clamp(2rem,4vw,3rem);margin:8px 0 14px;max-width:85%}
+.m-meta{display:flex;flex-wrap:wrap;gap:8px}
+.m-meta span{font-size:.8rem;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);color:#d6cfbf;display:inline-flex;align-items:center;gap:7px}
+.m-body{padding:30px 38px 34px;display:grid;grid-template-columns:1.5fr 1fr;gap:30px}
+.m-body p{color:#d3ccbc;margin-bottom:14px}
+.m-body h4{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.quote{position:relative;padding:22px 22px 18px;border-radius:14px;background:linear-gradient(160deg,var(--papyrus),var(--papyrus2));color:var(--ink);font-family:var(--serif);font-size:1.18rem;font-style:italic;line-height:1.45;margin-bottom:20px;box-shadow:inset 0 0 40px rgba(120,90,40,.25)}
+.quote::before{content:"“";position:absolute;top:-14px;left:12px;font-size:4rem;color:var(--gold3);font-style:normal;line-height:1}
+.quote cite{display:block;margin-top:10px;font-family:var(--mono);font-style:normal;font-size:.7rem;letter-spacing:.1em;color:#6b5734;text-transform:uppercase}
+.facts{list-style:none;margin-bottom:20px}
+.facts li{position:relative;padding:9px 0 9px 26px;border-bottom:1px dashed rgba(255,255,255,.08);font-size:.9rem;color:#cfc8b8}
+.facts li::before{content:"\132F9";font-family:var(--glyph);position:absolute;left:0;top:8px;color:var(--c,var(--gold))}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel button{font-size:.8rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line2);color:var(--gold2);transition:.2s;text-align:left}
+.rel button:hover{background:var(--gold);color:#160f05}
+.m-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 38px 26px;border-top:1px solid var(--line)}
+.m-foot .count{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.m-progress{height:3px;background:rgba(255,255,255,.06)}
+.m-progress div{height:100%;background:var(--c);transition:width .4s}
+
+/* ---------- PLACES / MAP ---------- */
+.places-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;margin-bottom:50px}
+.map-card{position:relative;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#0c1220}
+.map-card svg{display:block;width:100%;height:auto}
+.marker{cursor:pointer}
+.marker .ring{transform-box:fill-box;transform-origin:center;animation:ring 2.4s ease-out infinite}
+@keyframes ring{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+.marker:hover .dot,.marker.active .dot{r:9}
+.marker.active .dot{stroke:#fff;stroke-width:2.5}
+.map-legend{position:absolute;left:14px;top:14px;display:flex;gap:12px;flex-wrap:wrap;font-size:.72rem;color:var(--muted);background:rgba(10,9,18,.7);padding:8px 12px;border-radius:10px;border:1px solid var(--line)}
+.map-legend span{display:inline-flex;align-items:center;gap:6px}
+.map-legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.map-info{border:1px solid var(--line);border-radius:20px;padding:28px;background:linear-gradient(160deg,var(--panel2),transparent);display:flex;flex-direction:column}
+.map-info .glyph{font-size:2.6rem;color:var(--c,var(--gold));margin-bottom:10px}
+.map-info h3{font-size:2rem;margin-bottom:6px}
+.map-info .sub{font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;color:var(--c,var(--gold));text-transform:uppercase;margin-bottom:14px}
+.map-info p{color:#cfc8b8;font-size:.95rem;margin-bottom:12px}
+.map-info .btn{margin-top:auto;align-self:flex-start}
+.hyp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.flip{perspective:1400px;height:440px}
+.flip-inner{position:relative;width:100%;height:100%;transition:transform .9s cubic-bezier(.3,.9,.3,1);transform-style:preserve-3d}
+.flip.flipped .flip-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;overflow:hidden}
+.face.front{background:radial-gradient(400px 220px at 80% 0%,color-mix(in srgb,var(--c) 22%,transparent),transparent 70%),linear-gradient(170deg,#1c1929,#11101a)}
+.face.back{transform:rotateY(180deg);background:linear-gradient(170deg,#171522,#0e0d15);border-color:var(--c)}
+.flip.highlight .face{border-color:var(--c);box-shadow:0 0 0 2px var(--c),0 20px 50px -20px var(--c)}
+.face .glyph.big{font-size:4.2rem;color:var(--c);margin:6px 0 16px}
+.face .tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.face h3{font-size:1.75rem;margin:6px 0 10px}
+.face p{color:var(--muted);font-size:.9rem}
+.support{margin-top:auto}
+.support small{font-family:var(--mono);font-size:.68rem;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+.support .bar{height:6px;border-radius:999px;background:rgba(255,255,255,.07);margin:6px 0 14px;overflow:hidden}
+.support .bar div{height:100%;background:var(--c);border-radius:999px}
+.face .flip-btn{font-size:.82rem;font-weight:600;color:var(--c);display:inline-flex;gap:6px;align-items:center}
+.pc{list-style:none;margin-bottom:12px}
+.pc li{font-size:.84rem;color:#cfc8b8;padding:5px 0 5px 22px;position:relative;line-height:1.4}
+.pc.pro li::before{content:"+";position:absolute;left:4px;color:var(--c-finds);font-weight:700}
+.pc.con li::before{content:"−";position:absolute;left:4px;color:var(--c-death);font-weight:700}
+.back h4{font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:4px 0 4px}
+
+/* ---------- PEOPLE ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.people-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.dossier{position:relative;text-align:left;padding:38px 22px 22px;border-radius:6px 16px 16px 16px;color:var(--ink);background:linear-gradient(165deg,var(--papyrus),var(--papyrus2));box-shadow:0 18px 40px -22px rgba(0,0,0,.9),inset 0 0 50px rgba(120,90,40,.25);transition:.35s;margin-top:16px}
+.dossier::before{content:attr(data-num);position:absolute;top:-16px;left:0;padding:4px 16px;border-radius:8px 8px 0 0;background:var(--papyrus2);font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;color:#6b5734}
+.dossier:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 30px 50px -22px rgba(0,0,0,.95),inset 0 0 50px rgba(120,90,40,.25)}
+.medal{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;font-family:var(--glyph);font-size:2.3rem;color:var(--papyrus);background:radial-gradient(circle at 30% 30%,#4a3a22,#22190d);border:3px solid var(--gold3);margin-bottom:14px}
+.dossier h3{font-size:1.5rem;color:#2a1f12;margin-bottom:2px}
+.dossier .yrs{font-family:var(--mono);font-size:.74rem;color:#7a6440;margin-bottom:10px}
+.dossier p{font-size:.86rem;color:#4b3d27;line-height:1.5}
+.stamp{position:absolute;top:22px;right:16px;transform:rotate(8deg);font-family:var(--mono);font-size:.62rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:4px 8px;border:2px solid currentColor;border-radius:4px;opacity:.85}
+.dossier .open{display:inline-block;margin-top:12px;font-size:.8rem;font-weight:700;color:#8a5a1a}
+
+/* ---------- EVIDENCE ---------- */
+.ev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;margin-bottom:60px}
+.ev{position:relative;text-align:left;padding:22px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(165deg,var(--panel2),rgba(255,255,255,.01));transition:.3s;display:flex;flex-direction:column;gap:8px;min-height:250px}
+.ev:hover{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 20px 40px -24px rgba(217,178,95,.5)}
+.ev .no{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;color:var(--red)}
+.ev .glyph{position:absolute;right:18px;top:16px;font-size:2rem;color:var(--gold);opacity:.6}
+.ev h3{font-size:1.4rem}
+.ev p{font-size:.86rem;color:var(--muted);flex:1}
+.ev .meta{display:flex;flex-wrap:wrap;gap:6px;font-size:.72rem}
+.ev .meta span{padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.1);color:#cfc8b8}
+.points{display:flex;gap:6px;flex-wrap:wrap}
+.points b{font-size:.68rem;font-weight:600;padding:3px 9px;border-radius:999px;color:#160f05;background:var(--c)}
+.board{border:1px solid var(--line2);border-radius:22px;padding:30px;background:radial-gradient(600px 300px at 100% 0%,rgba(201,88,61,.12),transparent 70%),linear-gradient(165deg,#191624,#0f0e16)}
+.board-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:20px}
+.clue{display:flex;align-items:flex-start;gap:12px;padding:10px 12px;border-radius:12px;cursor:pointer;transition:.2s;border:1px solid transparent}
+.clue:hover{background:var(--panel2)}
+.clue input{display:none}
+.clue .box{flex:0 0 22px;height:22px;border-radius:6px;border:2px solid var(--gold3);display:grid;place-items:center;margin-top:2px;transition:.2s}
+.clue input:checked + .box{background:var(--gold);border-color:var(--gold)}
+.clue input:checked + .box::after{content:"✓";color:#160f05;font-weight:800;font-size:.8rem}
+.clue span b{display:block;font-size:.92rem}
+.clue span small{color:var(--muted);font-size:.78rem}
+.verdict-bars{display:flex;flex-direction:column;gap:18px;margin:10px 0 24px}
+.vb label{display:flex;justify-content:space-between;font-size:.9rem;margin-bottom:6px}
+.vb label b{font-family:var(--mono);color:var(--c)}
+.vb .bar{height:14px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden}
+.vb .bar div{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 60%,transparent),var(--c));transition:width .8s cubic-bezier(.2,.9,.3,1)}
+.verdict{padding:20px;border-radius:14px;border:1px dashed var(--line2);background:rgba(0,0,0,.25)}
+.verdict h4{font-family:var(--serif);font-size:1.5rem;margin-bottom:6px;color:var(--gold2)}
+.verdict p{font-size:.9rem;color:#cfc8b8}
+
+/* ---------- QUIZ ---------- */
+.quiz{max-width:780px;margin:0 auto;border:1px solid var(--line2);border-radius:22px;padding:34px;background:linear-gradient(165deg,#1b1828,#0f0d17)}
+.q-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+.q-progress{height:6px;border-radius:999px;background:rgba(255,255,255,.07);margin-bottom:26px;overflow:hidden}
+.q-progress div{height:100%;background:linear-gradient(90deg,var(--gold3),var(--gold2));transition:width .5s}
+.quiz h3{font-size:1.9rem;margin-bottom:22px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;padding:15px 18px;border-radius:12px;border:1px solid var(--line);background:var(--panel);transition:.2s;font-size:.98rem;display:flex;gap:12px;align-items:center}
+.opt:hover:not(:disabled){border-color:var(--gold);background:var(--panel2)}
+.opt .l{width:30px;height:30px;flex:0 0 30px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line2);font-family:var(--mono);font-size:.8rem;color:var(--gold)}
+.opt.right{border-color:var(--c-finds);background:rgba(159,211,106,.12)}
+.opt.right .l{background:var(--c-finds);color:#10170a;border-color:var(--c-finds)}
+.opt.wrong{border-color:var(--c-death);background:rgba(208,88,63,.12)}
+.opt.wrong .l{background:var(--c-death);color:#fff;border-color:var(--c-death)}
+.opt:disabled{cursor:default}
+.explain{margin-top:18px;padding:16px 18px;border-radius:12px;background:rgba(217,178,95,.08);border-left:3px solid var(--gold);font-size:.92rem;color:#d6cfbf;display:none}
+.explain.show{display:block;animation:pageIn .4s ease}
+.q-actions{display:flex;justify-content:flex-end;margin-top:22px}
+.result{text-align:center}
+.result .glyph{font-size:5rem;color:var(--gold2);display:block;margin-bottom:10px}
+.result .score{font-family:var(--serif);font-size:4rem;color:var(--gold2);line-height:1}
+.result h3{margin:10px 0}
+.result p{color:var(--muted);margin-bottom:24px}
+
+/* ---------- SOURCES ---------- */
+.src-cols{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.src-col h3{font-size:1.7rem;margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.src-col h3 .glyph{color:var(--gold)}
+.src{padding:20px 22px;border-radius:14px;border:1px solid var(--line);background:var(--panel);margin-bottom:12px;transition:.25s}
+.src:hover{border-color:var(--line2);background:var(--panel2)}
+.src .when{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;color:var(--gold);text-transform:uppercase}
+.src h4{font-family:var(--serif);font-size:1.3rem;margin:4px 0 6px}
+.src p{font-size:.88rem;color:var(--muted)}
+.src blockquote{margin-top:10px;padding-left:14px;border-left:2px solid var(--gold3);font-family:var(--serif);font-style:italic;font-size:1.05rem;color:var(--papyrus)}
+.note{margin-top:30px;padding:20px 24px;border-radius:14px;border:1px dashed var(--line2);color:var(--muted);font-size:.88rem}
+
+/* ---------- FOOTER ---------- */
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-size:.84rem}
+footer .container{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer .glyph{color:var(--gold3);letter-spacing:.3em}
+.to-top{position:fixed;right:22px;bottom:22px;z-index:40;width:46px;height:46px;border-radius:50%;background:var(--gold);color:#160f05;font-size:1.2rem;font-weight:700;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 10px 30px -10px rgba(217,178,95,.7)}
+.to-top.show{opacity:1;pointer-events:auto}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:1020px){
+  .nav-links{position:fixed;top:var(--nav-h);left:0;right:0;flex-direction:column;padding:14px 4vw 22px;background:rgba(10,9,18,.97);border-bottom:1px solid var(--line);transform:translateY(-120%);transition:transform .35s;z-index:-1}
+  .nav.open .nav-links{transform:none}
+  .nav-links a{padding:12px 16px;font-size:1rem}
+  .burger{display:block}
+  .hero-grid,.places-grid,.board-grid,.src-cols{grid-template-columns:1fr}
+  .cartouche-wrap{order:-1}
+  .cartouche{flex-direction:row;padding:18px 34px 18px 28px;border-radius:999px}
+  .cartouche::after{bottom:auto;top:12%;left:auto;right:-18px;width:7px;height:76%}
+  .cartouche span{font-size:2rem}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .m-body{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  .tiles{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat b{font-size:2rem}
+  .cartouche span{font-size:1.45rem}
+  .cartouche{padding:14px 26px 14px 20px;gap:3px}
+  .tl.vertical .tl-track::before{left:22px}
+  .tl.vertical .tl-node{left:22px}
+  .tl.vertical .tl-card{width:auto;margin-left:52px!important;margin-right:0!important}
+  .tl.vertical .tl-date{left:52px!important;right:auto!important;top:12px!important}
+  .tl.vertical .tl-item{padding-top:34px}
+  .tl.vertical .tl-node{top:46px}
+  .tl.vertical .tl-era div{margin-left:40px}
+  .tl.vertical .tl-gap::before{left:22px}
+  .tl.vertical .tl-gap span{left:52px}
+  .m-hero,.m-body,.m-foot{padding-left:22px;padding-right:22px}
+  .quiz,.board{padding:22px}
+  .search input{width:120px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="container">
+    <a href="#/home" class="brand" aria-label="На главную">
+      <span class="brand-mark"></span>
+      <span><b>Дело Клеопатры</b><small>Архив · 30 г. до н.э.</small></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#/home" data-route="home">Главная</a></li>
+      <li><a href="#/timeline" data-route="timeline">Хронология</a></li>
+      <li><a href="#/places" data-route="places">Версии</a></li>
+      <li><a href="#/people" data-route="people">Персоны</a></li>
+      <li><a href="#/evidence" data-route="evidence">Улики</a></li>
+      <li><a href="#/quiz" data-route="quiz">Тест</a></li>
+      <li><a href="#/sources" data-route="sources">Архив</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Меню"><span></span></button>
+  </div>
+</nav>
+
+<main>
+  <!-- ================= ГЛАВНАЯ ================= -->
+  <section class="page" id="page-home" data-page="home">
+    <div class="hero">
+      <canvas id="dust"></canvas>
+      <div class="container hero-grid">
+        <div>
+          <div class="case-stamp">Дело № XXX · не раскрыто</div>
+          <h1><span class="gold-text">Гробница Клеопатры</span><em>загадка, которой больше двух тысяч лет</em></h1>
+          <p class="hero-lead">В августе 30 года до н.э. последняя царица Египта умерла в своём мавзолее в Александрии. Октавиан разрешил похоронить её вместе с Марком Антонием, и после этого гробница бесследно исчезла. Здесь собраны все материалы дела: хронология, версии, улики и действующие лица.</p>
+          <div class="hero-actions">
+            <a href="#/timeline" class="btn btn-gold">Открыть хронологию →</a>
+            <a href="#/places" class="btn btn-ghost">Где её ищут?</a>
+          </div>
+          <div class="lost-counter">
+            <strong id="yearsLost">2055</strong>
+            <span>лет прошло с погребения. Гробница так и не найдена.</span>
+          </div>
+        </div>
+        <div class="cartouche-wrap">
+          <div class="cartouche" id="cartouche" aria-label="Картуш с именем Клеопатры"></div>
+          <div class="cartouche-cap">Имя «Клеопатра» в картуше<br>q-l-i-o-p-a-d-r-a-t</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <blockquote class="epigraph reveal">«Истины же не знает никто»<cite>Плутарх, «Антоний», 86</cite></blockquote>
+
+      <div class="stats">
+        <div class="stat reveal"><b>30</b><span>год до н.э.: смерть Клеопатры и Марка Антония</span></div>
+        <div class="stat reveal"><b>≈45</b><span>км от Александрии до храма Тапосирис Магна</span></div>
+        <div class="stat reveal"><b>1305</b><span>метров: туннель под храмом, найденный в 2022 году</span></div>
+        <div class="stat reveal"><b>337</b><span>монет эпохи Птолемеев, на многих профиль царицы</span></div>
+      </div>
+
+      <h2 class="section-title reveal">Материалы дела</h2>
+      <div class="tiles">
+        <a class="tile reveal" href="#/timeline"><span class="glyph">&#x131F3;</span><h3>Хронология</h3><p>Интерактивная лента: от рождения царицы до подводных находок 2025 года. По каждой дате можно открыть подробную карточку.</p><span class="go">→</span></a>
+        <a class="tile reveal" href="#/places"><span class="glyph">&#x13080;</span><h3>Версии и карта</h3><p>Александрия, Тапосирис Магна или гробницы уже нет? Сравнение доводов за и против на карте побережья.</p><span class="go">→</span></a>
+        <a class="tile reveal" href="#/people"><span class="glyph">&#x131A3;</span><h3>Действующие лица</h3><p>Досье на царицу, римлян, античных летописцев и современных исследователей.</p><span class="go">→</span></a>
+        <a class="tile reveal" href="#/evidence"><span class="glyph">&#x132BD;</span><h3>Улики</h3><p>Тексты, монеты, бюсты, туннели и затонувший порт. Отметьте улики, которым доверяете, и получите свой вердикт.</p><span class="go">→</span></a>
+        <a class="tile reveal" href="#/quiz"><span class="glyph">&#x13300;</span><h3>Проверь себя</h3><p>Тест из восьми вопросов. Хватит ли знаний, чтобы вести это расследование?</p><span class="go">→</span></a>
+        <a class="tile reveal" href="#/sources"><span class="glyph">&#x132F9;</span><h3>Архив источников</h3><p>Что писали Страбон, Плутарх, Светоний и Кассий Дион и что сообщали современные экспедиции.</p><span class="go">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ХРОНОЛОГИЯ ================= -->
+  <section class="page" id="page-timeline" data-page="timeline">
+    <div class="container">
+      <header class="page-head">
+        <span class="kicker">Таймлайн дела</span>
+        <h2>Хронология <span class="gold-text">исчезновения</span></h2>
+        <p>Ленту можно перетаскивать мышью, прокручивать колесом, стрелками или ползунком внизу. Нажмите на карточку, чтобы открыть материалы по событию. Внутри карточки работают клавиши ← и →.</p>
+      </header>
+
+      <div class="tl-toolbar">
+        <div class="tl-filters" id="tlFilters"></div>
+        <div class="tl-tools">
+          <label class="search"><span>⌕</span><input id="tlSearch" type="search" placeholder="Поиск по событиям…"></label>
+          <button class="icon-btn" id="tlTour" title="Автоматическая экскурсия">▶ Автотур</button>
+          <button class="icon-btn" id="tlView" title="Сменить вид">⇅ Вертикально</button>
+        </div>
+      </div>
+
+      <div class="tl-status">
+        <div class="tl-now">В фокусе:<b id="tlNow">—</b></div>
+        <div class="tl-hint" id="tlCount"></div>
+      </div>
+
+      <div class="tl" id="tl">
+        <button class="tl-arrow prev" id="tlPrev" aria-label="Назад">‹</button>
+        <div class="tl-viewport" id="tlViewport">
+          <div class="tl-track" id="tlTrack"></div>
+          <div class="tl-empty" id="tlEmpty">Событий по такому запросу не найдено.</div>
+        </div>
+        <button class="tl-arrow next" id="tlNext" aria-label="Вперёд">›</button>
+      </div>
+      <div class="scrub" id="scrub">
+        <div class="scrub-bar" id="scrubBar"></div>
+        <div class="scrub-thumb" id="scrubThumb"></div>
+        <div class="scrub-labels" id="scrubLabels"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ВЕРСИИ ================= -->
+  <section class="page" id="page-places" data-page="places">
+    <div class="container">
+      <header class="page-head">
+        <span class="kicker">Места преступления</span>
+        <h2>Где покоится <span class="gold-text">царица?</span></h2>
+        <p>Где могла находиться гробница, учёные спорят до сих пор. Нажмите на метку на карте, чтобы прочитать о месте, или переверните карточку версии, чтобы увидеть доводы за и против.</p>
+      </header>
+
+      <div class="places-grid">
+        <div class="map-card reveal">
+          <svg viewBox="0 0 800 440" id="map" role="img" aria-label="Схематичная карта побережья от Тапосирис Магна до Абукира">
+            <defs>
+              <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2142"/><stop offset="1" stop-color="#173563"/></linearGradient>
+              <linearGradient id="land" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2f1d"/><stop offset="1" stop-color="#241c10"/></linearGradient>
+              <pattern id="waves" width="40" height="16" patternUnits="userSpaceOnUse"><path d="M0 8 Q10 2 20 8 T40 8" fill="none" stroke="rgba(150,190,255,.12)" stroke-width="1"/></pattern>
+              <pattern id="sand" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="rgba(217,178,95,.18)"/></pattern>
+            </defs>
+            <rect width="800" height="440" fill="url(#sea)"/>
+            <rect width="800" height="440" fill="url(#waves)"/>
+            <!-- древняя береговая линия (≈4 км от нынешней у Тапосириса) -->
+            <path d="M0 238 C80 222 130 214 190 205 C260 194 330 176 400 165 C450 156 490 150 520 146" fill="none" stroke="rgba(63,184,167,.55)" stroke-width="1.5" stroke-dasharray="5 6"/>
+            <text x="40" y="194" fill="rgba(120,220,205,.8)" font-size="10" font-family="IBM Plex Mono">древний берег ≈ 4 км мористее</text>
+            <!-- суша -->
+            <path d="M0 268 C70 262 120 258 170 252 C240 243 310 226 380 207 C430 194 470 186 505 182 C520 172 532 168 548 170 C560 178 572 184 600 182 C640 178 670 170 700 160 C730 152 765 150 800 152 L800 440 L0 440 Z" fill="url(#land)"/>
+            <path d="M0 268 C70 262 120 258 170 252 C240 243 310 226 380 207 C430 194 470 186 505 182 C520 172 532 168 548 170 C560 178 572 184 600 182 C640 178 670 170 700 160 C730 152 765 150 800 152 L800 440 L0 440 Z" fill="url(#sand)"/>
+            <path d="M0 268 C70 262 120 258 170 252 C240 243 310 226 380 207 C430 194 470 186 505 182 C520 172 532 168 548 170 C560 178 572 184 600 182 C640 178 670 170 700 160 C730 152 765 150 800 152" fill="none" stroke="#d9b25f" stroke-opacity=".55" stroke-width="1.5"/>
+            <!-- остров Фарос и дамба Гептастадион -->
+            <path d="M470 150 C485 142 505 140 520 144 C514 150 496 153 470 150 Z" fill="#3a2f1d" stroke="#d9b25f" stroke-opacity=".5"/>
+            <line x1="500" y1="148" x2="505" y2="181" stroke="#d9b25f" stroke-opacity=".35" stroke-width="3"/>
+            <!-- озеро Мареотис -->
+            <path d="M200 300 C260 282 330 270 400 262 C460 255 520 250 575 256 C600 262 598 282 565 292 C500 308 420 314 340 320 C280 324 220 326 196 316 C186 310 190 304 200 300 Z" fill="#1d3a66" stroke="rgba(150,190,255,.35)"/>
+            <text x="340" y="296" fill="rgba(170,200,255,.75)" font-size="13" font-family="Cormorant Garamond" font-style="italic">озеро Мареотис</text>
+            <!-- Нил (канопский рукав) -->
+            <path d="M712 158 C705 210 720 260 700 330 C690 370 700 410 690 440" fill="none" stroke="#2c5aa0" stroke-width="5" stroke-opacity=".7"/>
+            <text x="716" y="300" fill="rgba(170,200,255,.75)" font-size="12" font-family="Cormorant Garamond" font-style="italic">Канопский рукав Нила</text>
+            <text x="300" y="70" fill="rgba(200,215,255,.45)" font-size="22" font-family="Cormorant Garamond" font-style="italic" letter-spacing="6">СРЕДИЗЕМНОЕ МОРЕ</text>
+            <!-- масштаб -->
+            <g transform="translate(130 400)">
+              <line x1="0" y1="0" x2="400" y2="0" stroke="#d9b25f" stroke-width="2"/>
+              <line x1="0" y1="-6" x2="0" y2="6" stroke="#d9b25f" stroke-width="2"/>
+              <line x1="400" y1="-6" x2="400" y2="6" stroke="#d9b25f" stroke-width="2"/>
+              <text x="200" y="-8" text-anchor="middle" fill="#d9b25f" font-size="11" font-family="IBM Plex Mono">≈ 45 км</text>
+            </g>
+            <!-- подписи городов -->
+            <text x="560" y="214" fill="#efe2c4" font-size="17" font-family="Cormorant Garamond" font-weight="700">Александрия</text>
+            <text x="84" y="296" fill="#efe2c4" font-size="15" font-family="Cormorant Garamond" font-weight="700">Тапосирис Магна</text>
+            <text x="738" y="188" fill="#efe2c4" font-size="13" font-family="Cormorant Garamond" font-weight="700">Абукир</text>
+            <g id="markers"></g>
+          </svg>
+          <div class="map-legend">
+            <span><i style="background:var(--c-life)"></i>Александрия</span>
+            <span><i style="background:var(--c-search)"></i>Тапосирис</span>
+            <span><i style="background:var(--c-oblivion)"></i>Под водой</span>
+          </div>
+        </div>
+        <div class="map-info reveal" id="mapInfo"></div>
+      </div>
+
+      <h2 class="section-title reveal">Версии следствия</h2>
+      <div class="hyp-grid" id="hypGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= ПЕРСОНЫ ================= -->
+  <section class="page" id="page-people" data-page="people">
+    <div class="container">
+      <header class="page-head">
+        <span class="kicker">Картотека</span>
+        <h2>Действующие <span class="gold-text">лица</span></h2>
+        <p>Те, кто участвовал в событиях 30 года до н.э., кто о них написал и кто ищет гробницу сегодня. Нажмите на досье, чтобы открыть его.</p>
+      </header>
+      <div class="filters" id="peopleFilters"></div>
+      <div class="people-grid" id="peopleGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= УЛИКИ ================= -->
+  <section class="page" id="page-evidence" data-page="evidence">
+    <div class="container">
+      <header class="page-head">
+        <span class="kicker">Вещественные доказательства</span>
+        <h2>Улики <span class="gold-text">по делу</span></h2>
+        <p>Всё, на что опираются версии: от строк Плутарха до опор, найденных под водой. Используйте фильтры и открывайте карточки.</p>
+      </header>
+      <div class="filters" id="evFilters"></div>
+      <div class="ev-grid" id="evGrid"></div>
+
+      <div class="board reveal" id="board">
+        <span class="kicker">Доска расследования</span>
+        <h2 class="section-title" style="margin:10px 0 4px">Ваш вердикт</h2>
+        <p style="color:var(--muted)">Отметьте улики, которые считаете надёжными. Мы посчитаем, на какую версию они указывают. Это интерактивная модель, а не научная оценка.</p>
+        <div class="board-grid">
+          <div id="boardList"></div>
+          <div>
+            <div class="verdict-bars" id="verdictBars"></div>
+            <div class="verdict" id="verdict"></div>
+            <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+              <button class="icon-btn" id="boardAll">Отметить все</button>
+              <button class="icon-btn" id="boardNone">Сбросить</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ТЕСТ ================= -->
+  <section class="page" id="page-quiz" data-page="quiz">
+    <div class="container">
+      <header class="page-head" style="text-align:center">
+        <span class="kicker">Экзамен для следователя</span>
+        <h2>Проверь <span class="gold-text">себя</span></h2>
+        <p style="margin:0 auto">Восемь вопросов о деле. После каждого ответа появится пояснение.</p>
+      </header>
+      <div class="quiz" id="quiz"></div>
+    </div>
+  </section>
+
+  <!-- ================= АРХИВ ================= -->
+  <section class="page" id="page-sources" data-page="sources">
+    <div class="container">
+      <header class="page-head">
+        <span class="kicker">Архив</span>
+        <h2>Источники <span class="gold-text">и свидетельства</span></h2>
+        <p>Ни один античный автор не указал точное место гробницы. Ниже собраны главные тексты и сообщения современных экспедиций.</p>
+      </header>
+      <div class="src-cols" id="srcCols"></div>
+      <div class="note">Цитаты античных авторов даны в кратком пересказе-переводе для этого проекта. Сведения о современных находках взяты из сообщений Министерства туризма и древностей Египта и публикаций National Geographic, CNN, CBS News и Smithsonian (2009–2025).</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <span>«Гробница Клеопатры» · интерактивное дело · чистые HTML, CSS и JavaScript</span>
+    <span class="glyph" id="footGlyphs"></span>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Наверх">↑</button>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal-box" id="modalBox">
+    <button class="modal-close" id="modalClose" aria-label="Закрыть">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   ДАННЫЕ: ЭПОХИ И СОБЫТИЯ ХРОНОЛОГИИ
+   ========================================================= */
+const ERAS = {
+  life:     { name:'Жизнь царицы',          hex:'#d9b25f', g:0x131F3, range:'69–31 до н.э.' },
+  death:    { name:'Смерть и погребение',   hex:'#d0583f', g:0x13080, range:'30 до н.э.' },
+  sources:  { name:'Античные свидетели',    hex:'#e6d3a3', g:0x13184, range:'I в. до н.э. – III в.' },
+  oblivion: { name:'Катастрофы и забвение', hex:'#8193d4', g:0x13216, range:'III–XIV вв.' },
+  search:   { name:'Поиски',                hex:'#3fb8a7', g:0x13300, range:'1996–2010' },
+  finds:    { name:'Новые находки',         hex:'#9fd36a', g:0x131A3, range:'2021–2026' }
+};
+
+const EVENTS = [
+  { id:'birth', y:-69, date:'69 г. до н.э.', era:'life', g:0x131F3, cred:3,
+    title:'Рождение Клеопатры VII', place:'Александрия',
+    short:'В семье Птолемея XII Авлета рождается будущая последняя царица эллинистического Египта.',
+    text:['Клеопатра VII Филопатор происходила из македонской династии Птолемеев. Её основал полководец Александра Македонского, который после смерти царя получил Египет.',
+          'Античные авторы пишут, что Клеопатра знала множество языков. По Плутарху, она первой из своей династии выучила египетский язык.'],
+    quote:{ t:'Сама по себе красота её была не столь уж несравненной… но в обхождении она была неотразима.', a:'Плутарх, «Антоний», 27' },
+    facts:['Отец: Птолемей XII Авлет («Флейтист»)','Родной язык: греческий','Династия правила Египтом почти 300 лет'], rel:['throne','death'] },
+
+  { id:'throne', y:-51, date:'51 г. до н.э.', era:'life', g:0x13300, cred:3,
+    title:'Восшествие на престол', place:'Александрия',
+    short:'Восемнадцатилетняя Клеопатра становится соправительницей своего десятилетнего брата Птолемея XIII.',
+    text:['По завещанию отца трон перешёл к Клеопатре и её младшему брату. Вскоре придворная партия брата оттеснила царицу от власти, и в 49 г. до н.э. она была вынуждена бежать из Александрии.',
+          'Чтобы вернуть престол, Клеопатра собрала войско на границе с Сирией. Исход этой борьбы решил приезд римлян.'],
+    quote:null,
+    facts:['Возраст: около 18 лет','Соправитель: Птолемей XIII','Изгнание: 49 г. до н.э.'], rel:['birth','caesar'] },
+
+  { id:'caesar', y:-48, date:'48 г. до н.э.', era:'life', g:0x13080, cred:3,
+    title:'Встреча с Юлием Цезарем', place:'Царский дворец, Александрия',
+    short:'Клеопатру тайно проносят во дворец к Цезарю. Так рождается легенда о «ковре».',
+    text:['Плутарх рассказывает, что сицилиец Аполлодор пронёс царицу во дворец в мешке для постельных принадлежностей. Позже это превратилось в знаменитую легенду о ковре.',
+          'Цезарь встал на сторону Клеопатры. Началась Александрийская война. Во время боёв в гавани вспыхнул пожар, и огонь, по словам античных авторов, мог повредить и часть знаменитой Библиотеки.'],
+    quote:{ t:'Она забралась в мешок для постели и вытянулась в нём во всю длину, а Аполлодор, обвязав мешок ремнём, внёс его через двор к Цезарю.', a:'Плутарх, «Цезарь», 49' },
+    facts:['Сообщник: Аполлодор Сицилийский','Начало Александрийской войны','Царский квартал становится полем боя'], rel:['throne','caesarion'] },
+
+  { id:'caesarion', y:-47, date:'47 г. до н.э.', era:'life', g:0x132F9, cred:3,
+    title:'Рождение Цезариона', place:'Александрия',
+    short:'Птолемей XIII тонет в Ниле, а у Клеопатры рождается сын, которого называют сыном Цезаря.',
+    text:['После разгрома войск Птолемея XIII в битве на Ниле юный царь утонул. Клеопатра правила дальше вместе с другим братом, Птолемеем XIV.',
+          'Сын царицы, Птолемей XV Цезарь, вошёл в историю как Цезарион, «маленький Цезарь». Позже Октавиан увидит в нём опасного соперника.'],
+    quote:null,
+    facts:['Полное имя: Птолемей XV Цезарь','Погиб в 30 г. до н.э. по приказу Октавиана','Последний фараон династии'], rel:['caesar','burial'] },
+
+  { id:'ides', y:-44, date:'15 марта 44 г. до н.э.', era:'life', g:0x13216, cred:3,
+    title:'Мартовские иды', place:'Рим',
+    short:'Цезаря убивают в сенате. Клеопатра, жившая на его вилле за Тибром, спешно уезжает в Египет.',
+    text:['С 46 г. до н.э. Клеопатра подолгу жила в Риме, где её присутствие вызывало раздражение. После убийства Цезаря её положение стало опасным.',
+          'Вернувшись в Александрию, царица сделала соправителем малолетнего Цезариона. Птолемей XIV вскоре умер, по слухам от яда.'],
+    quote:null,
+    facts:['Цезарь убит заговорщиками в сенате','Клеопатра возвращается в Египет','Цезарион становится соправителем'], rel:['caesarion','tarsus'] },
+
+  { id:'tarsus', y:-41, date:'41 г. до н.э.', era:'life', g:0x131F3, cred:3,
+    title:'Встреча с Марком Антонием в Тарсе', place:'Тарс, Киликия',
+    short:'Царица приплывает к триумвиру на корабле с позолоченной кормой и пурпурными парусами.',
+    text:['Антоний вызвал Клеопатру для объяснений, но встреча превратилась в спектакль. Царица явилась в образе Афродиты, и начался союз, политический и личный, который определил судьбу Египта.',
+          'У пары родилось трое детей: близнецы Александр Гелиос и Клеопатра Селена, а позже Птолемей Филадельф.'],
+    quote:{ t:'Она плыла по реке Кидну на ладье с вызолоченной кормой, пурпурными парусами и серебряными вёслами.', a:'Плутарх, «Антоний», 26' },
+    facts:['Образ царицы: Афродита / Исида','Трое общих детей','Антоний зимует в Александрии'], rel:['ides','donations'] },
+
+  { id:'donations', y:-34, date:'34 г. до н.э.', era:'life', g:0x13300, cred:3,
+    title:'Александрийские дарения', place:'Гимнасий, Александрия',
+    short:'Антоний раздаёт восточные земли Клеопатре и её детям. Для Рима это вызов.',
+    text:['На торжественной церемонии Клеопатру провозгласили «царицей царей», а Цезариона «царём царей». Детям Антония достались целые царства.',
+          'Октавиан использовал дарения в пропаганде: Антония изображали околдованным египетской царицей. Война стала неизбежной.'],
+    quote:null,
+    facts:['Титул: «царица царей»','Повод для пропаганды Октавиана','В 32 г. до н.э. Рим объявляет войну Клеопатре'], rel:['tarsus','actium'] },
+
+  { id:'actium', y:-31, date:'2 сентября 31 г. до н.э.', era:'life', g:0x13216, cred:3,
+    title:'Битва при Акции', place:'Мыс Акций, Греция',
+    short:'Флот Октавиана и Агриппы разбивает Антония и Клеопатру. Пара бежит в Александрию.',
+    text:['В разгар морского сражения корабли Клеопатры вышли из боя, и Антоний последовал за ними. Оставшийся флот и армия перешли на сторону Октавиана.',
+          'В Александрии Антоний построил в гавани уединённое жилище, Тимониум. Его остатки подводные археологи нашли две тысячи лет спустя.'],
+    quote:null,
+    facts:['Командующий флотом Октавиана: Агриппа','После битвы Антоний строит Тимониум','Египет остаётся без союзников'], rel:['donations','mausoleum','goddio'] },
+
+  { id:'mausoleum', y:-30.6, date:'30 г. до н.э., весна–лето', era:'death', g:0x13250, cred:3,
+    title:'Мавзолей у храма Исиды', place:'Царский квартал, Александрия',
+    short:'Клеопатра строит высокую гробницу рядом с храмом Исиды и переносит туда сокровища.',
+    text:['Это ключевое свидетельство всего дела. Плутарх пишет, что гробница стояла рядом с храмом Исиды, то есть, по-видимому, в царском квартале у дворца.',
+          'Царица сложила там золото, жемчуг и благовония вперемешку с горючим материалом. Октавиан опасался, что она сожжёт казну вместе с собой.'],
+    quote:{ t:'Была у неё усыпальница и надгробные памятники, удивительные по красоте и высоте, которые она воздвигла подле храма Исиды. Туда она снесла самые ценные из царских сокровищ: золото, серебро, изумруды, жемчуг, эбеновое дерево, слоновую кость, корицу, а сверх того множество факелов и пакли.', a:'Плутарх, «Антоний», 74' },
+    facts:['Место: рядом с храмом Исиды','У гробницы было верхнее окно','К моменту смерти здание не было достроено (Светоний)'], rel:['antony','suetonius','tsunami'] },
+
+  { id:'antony', y:-30.5, date:'1 августа 30 г. до н.э.', era:'death', g:0x13080, cred:3,
+    title:'Смерть Марка Антония', place:'Мавзолей Клеопатры',
+    short:'Получив ложную весть о гибели царицы, Антоний бросается на меч. Умирающего поднимают к ней в окно.',
+    text:['В день, когда войска Октавиана вошли в Александрию, Клеопатра заперлась в мавзолее. Антоний решил, что она мертва, и нанёс себе смертельную рану.',
+          'Узнав, что царица жива, он велел отнести себя к ней. Клеопатра и две служанки втянули его на верёвках через верхнее окно. Антоний умер у неё на руках.'],
+    quote:{ t:'Не было, говорят очевидцы, зрелища более жалостного.', a:'Плутарх, «Антоний», 77' },
+    facts:['Октавиан входит в Александрию','Мавзолей заперт изнутри','Антоний умер внутри гробницы'], rel:['mausoleum','capture'] },
+
+  { id:'capture', y:-30.45, date:'Август 30 г. до н.э.', era:'death', g:0x13300, cred:3,
+    title:'Пленение царицы', place:'Мавзолей Клеопатры',
+    short:'Посланник Октавиана Прокулей проникает в гробницу через то же окно и обезоруживает Клеопатру.',
+    text:['Пока Клеопатра вела переговоры у запертых дверей, Прокулей приставил лестницу и спустился внутрь через окно. Царица попыталась заколоть себя кинжалом, но её остановили.',
+          'Октавиан разрешил ей похоронить Антония. Плутарх пишет, что она погребла его собственными руками, по-царски пышно. Самой Клеопатре, по всей видимости, готовили участь пленницы в римском триумфе.'],
+    quote:null,
+    facts:['Римлянин проник внутрь через окно','Царица похоронила Антония сама','Её охраняли, чтобы она не покончила с собой'], rel:['antony','death'] },
+
+  { id:'death', y:-30.4, date:'10 или 12 августа 30 г. до н.э.', era:'death', g:0x13193, cred:2,
+    title:'Смерть Клеопатры', place:'Мавзолей Клеопатры',
+    short:'Посланники Октавиана находят царицу мёртвой на золотом ложе в царском облачении. Рядом лежат служанки Ирада и Хармион.',
+    text:['По самой известной версии, змею-аспида принесли в корзине со смоквами. Но уже античные авторы сомневались: Страбон допускал отравленную мазь, Кассий Дион писал о ядовитой шпильке.',
+          'Змею так и не нашли. Октавиан, по сообщениям, даже посылал за псиллами, заклинателями змей, чтобы те высосали яд. Дату смерти историки называют по-разному: 10 или 12 августа.'],
+    quote:{ t:'Говорят, что аспида принесли вместе со смоквами… Истины же не знает никто.', a:'Плутарх, «Антоний», 85–86' },
+    facts:['Возраст: 39 лет','Служанки: Ирада и Хармион','Версии: аспид, мазь, отравленная шпилька'], rel:['capture','burial','dio','strabo'] },
+
+  { id:'burial', y:-30.3, date:'Август 30 г. до н.э.', era:'death', g:0x132F9, cred:3,
+    title:'Погребение вместе с Антонием', place:'Александрия',
+    short:'Октавиан приказывает похоронить царицу рядом с Антонием «с царской пышностью». С этого момента след гробницы теряется.',
+    text:['Все главные источники сходятся в одном: Клеопатру и Антония похоронили вместе. Но ни один из них не указывает точного места. Неясно даже, в мавзолее ли царицы или в другой гробнице.',
+          'В том же месяце убили Цезариона, и Египет стал римской провинцией. Октавиан посетил гробницу Александра Македонского, но отказался смотреть на гробницы Птолемеев.'],
+    quote:{ t:'Цезарь, хоть и раздосадованный смертью этой женщины, восхитился её благородством и приказал похоронить её рядом с Антонием с царской пышностью.', a:'Плутарх, «Антоний», 86' },
+    facts:['Совместное погребение подтверждают Плутарх, Светоний и Дион','Египет становится провинцией Рима','Точное место не названо ни в одном источнике'], rel:['death','suetonius','martinez'] },
+
+  { id:'strabo', y:-22, date:'≈ 25–20 гг. до н.э.', era:'sources', g:0x13184, cred:3,
+    title:'Страбон описывает Александрию', place:'Александрия',
+    short:'Географ, живший в городе всего через несколько лет после смерти царицы, подробно описывает царский квартал.',
+    text:['Страбон сопровождал римского префекта Элия Галла и видел Александрию своими глазами. Он описал дворцы, занимавшие до трети города, гробницу Александра (Сему), остров Антиродос и Тимониум Антония.',
+          'О гробнице Клеопатры Страбон молчит. Зато он первым из дошедших до нас авторов упоминает две версии её смерти.'],
+    quote:{ t:'…она лишила себя жизни в заключении: от укуса аспида или, как говорят иные, приложив отравленную мазь.', a:'Страбон, «География», XVII, 1, 10' },
+    facts:['Ближайший по времени к событиям автор','Описал Сему, Антиродос и Тимониум','Не упоминает мавзолей царицы'], rel:['death','goddio','chrysostom'] },
+
+  { id:'plutarch', y:110, date:'≈ 100–120 гг. н.э.', era:'sources', g:0x13184, cred:3,
+    title:'Плутарх пишет «Жизнь Антония»', place:'Херонея, Греция',
+    short:'Самый подробный рассказ о последних днях царицы. Его главный источник — записки её личного врача.',
+    text:['Плутарх ссылается на записки Олимпа, врача Клеопатры, а также на рассказы, которые его дед слышал от александрийского лекаря Филота.',
+          'Именно Плутарх сообщает, что мавзолей стоял «подле храма Исиды». На эту фразу опираются почти все версии о местонахождении гробницы.'],
+    quote:{ t:'Истины же не знает никто.', a:'Плутарх, «Антоний», 86' },
+    facts:['Источник: врач Клеопатры Олимп','Написано через ~130 лет после событий','Главный аргумент «александрийской» версии'], rel:['mausoleum','death','burial'] },
+
+  { id:'suetonius', y:121, date:'≈ 121 г. н.э.', era:'sources', g:0x13184, cred:3,
+    title:'Светоний: гробница была недостроена', place:'Рим',
+    short:'Важная деталь из биографии Августа: император велел достроить гробницу, которую начали сами Антоний и Клеопатра.',
+    text:['В «Жизни двенадцати цезарей» Светоний сообщает, что Октавиан даровал паре честь общего погребения и распорядился закончить начатую ими усыпальницу.',
+          'Значит, гробницу достраивали уже при римлянах, и она была известна властям. Тем загадочнее, что потом она исчезла из всех описаний города.'],
+    quote:{ t:'Обоим он оказал честь общего погребения и приказал достроить гробницу, начатую ими самими.', a:'Светоний, «Божественный Август», 17' },
+    facts:['Гробницу достраивали по приказу Октавиана','Подтверждает совместное погребение','Место снова не указано'], rel:['mausoleum','burial','dio'] },
+
+  { id:'dio', y:220, date:'≈ 200–230 гг. н.э.', era:'sources', g:0x13184, cred:2,
+    title:'Кассий Дион и загадка шпильки', place:'Рим',
+    short:'Историк пишет, что на теле царицы нашли лишь едва заметные уколы на руке.',
+    text:['В 51-й книге «Римской истории» Дион перечисляет версии смерти: аспид в кувшине или в цветах либо отравленная шпилька для волос.',
+          'Дион добавляет, что тела Антония и Клеопатры забальзамировали одинаково и положили в одну гробницу. Это ещё одно подтверждение совместного погребения.'],
+    quote:{ t:'Никто достоверно не знает, как она погибла: на её теле нашли лишь лёгкие уколы на руке.', a:'Кассий Дион, «Римская история», LI, 14' },
+    facts:['Версия: отравленная шпилька','Тела забальзамированы','Похоронены в одной гробнице'], rel:['death','suetonius'] },
+
+  { id:'aurelian', y:272, date:'≈ 272 г. н.э.', era:'oblivion', g:0x13216, cred:2,
+    title:'Разорение царского квартала', place:'Брухейон, Александрия',
+    short:'Во время войн императора Аврелиана дворцовый район Брухейон опустошают.',
+    text:['В годы смуты III века Александрия перешла на сторону Пальмирского царства. При возвращении города под власть Рима император Аврелиан разрушил Брухейон, тот самый район, где стояли дворцы и, вероятно, мавзолей.',
+          'Аммиан Марцеллин позже писал, что этот квартал, «долгое время обиталище знаменитых людей», был потерян именно тогда.'],
+    quote:null,
+    facts:['Пострадал район дворцов','Возможная гибель царских гробниц','Город теряет античный облик'], rel:['mausoleum','tsunami'] },
+
+  { id:'tsunami', y:365, date:'21 июля 365 г.', era:'oblivion', g:0x13216, cred:3,
+    title:'Великое цунами', place:'Восточное Средиземноморье',
+    short:'После мощного землетрясения у Крита гигантская волна обрушивается на Александрию.',
+    text:['Аммиан Марцеллин описывает, как море сначала отступило, обнажив дно, а затем вернулось огромной волной. Корабли забрасывало на крыши домов.',
+          'Вместе с последующими землетрясениями и проседанием берега это привело к тому, что часть царского квартала ушла под воду. Сегодня его руины лежат примерно в 5–6 метрах под водой.'],
+    quote:{ t:'Огромные корабли, выброшенные яростью волн, оказались на крышах домов, как это случилось в Александрии.', a:'Аммиан Марцеллин, «Деяния», XXVI, 10' },
+    facts:['Эпицентр: у берегов Крита','Царский квартал частично затоплен','Начало «подводной» версии поисков'], rel:['aurelian','goddio','quakes'] },
+
+  { id:'chrysostom', y:400, date:'≈ 400 г.', era:'oblivion', g:0x13080, cred:3,
+    title:'«Где гробница Александра?»', place:'Константинополь',
+    short:'Иоанн Златоуст спрашивает, где гробница Александра Македонского, и даёт понять, что её уже никто не знает.',
+    text:['Гробница Александра (Сема) была главной святыней города, и рядом с ней хоронили Птолемеев. К концу IV века даже её местонахождение, судя по всему, было забыто.',
+          'Если исчезла самая знаменитая гробница Александрии, неудивительно, что мавзолей Клеопатры тоже растворился в истории.'],
+    quote:{ t:'Скажи мне, где гробница Александра? Покажи мне её…', a:'Иоанн Златоуст, Беседы на 2-е послание к Коринфянам, 26' },
+    facts:['Сема утрачена к концу IV века','Рядом были погребены Птолемеи','Языческие святыни приходят в запустение'], rel:['strabo','quakes'] },
+
+  { id:'quakes', y:1303, date:'320–1303 гг.', era:'oblivion', g:0x13216, cred:3,
+    title:'Века землетрясений', place:'Побережье Египта',
+    short:'Не менее 23 землетрясений обрушивают постройки побережья, включая храм в Тапосирис Магна.',
+    text:['Землетрясение 1303 года довершило разрушение Фаросского маяка, одного из чудес света. Позже, в 1477 году, на его месте возвели крепость Кайт-бей.',
+          'По данным египетского министерства древностей, землетрясения обрушили и часть комплекса Тапосирис Магна, и обломки ушли в море. Это важно для современной версии Кэтлин Мартинес.'],
+    quote:null,
+    facts:['Не менее 23 землетрясений за ~1000 лет','1303 г.: гибель Фаросского маяка','Часть Тапосириса ушла под воду'], rel:['tsunami','port'] },
+
+  { id:'goddio', y:1996, date:'1996 г.', era:'search', g:0x13216, cred:3,
+    title:'Найден затонувший царский квартал', place:'Восточная гавань, Александрия',
+    short:'Экспедиция Франка Годдио обнаруживает остров Антиродос, остатки дворца и Тимониума Антония.',
+    text:['Команда Годдио нанесла на карту затонувшую Великую гавань. На глубине около 5 метров лежал остров Антиродос: мощёный, с дворцом размером примерно 90 на 30 метров и небольшим храмом Исиды.',
+          'Напротив острова нашли место недостроенного Тимониума Антония. Мир впервые увидел тот самый город последних дней Клеопатры, но мавзолей среди руин не нашли.'],
+    quote:null,
+    facts:['Глубина: около 5 м','Найдены дворец и храм Исиды на Антиродосе','Обнаружено место Тимониума'], rel:['actium','sphinx','tsunami'] },
+
+  { id:'sphinx', y:1998, date:'Октябрь 1998 г.', era:'search', g:0x13300, cred:3,
+    title:'Сфинкс с лицом отца Клеопатры', place:'Остров Антиродос',
+    short:'Со дна гавани поднимают гранитного сфинкса с лицом Птолемея XII и статую жреца Исиды.',
+    text:['Статуя жреца держит сосуд с изображением Осириса. Вероятно, она стояла у святилища Исиды на Антиродосе. Рядом нашли римский корабль длиной около 30 метров.',
+          'После изучения находки вернули на дно. Связь с культом Исиды стала ещё одним аргументом в пользу того, что гробница царицы находилась в этой части города.'],
+    quote:null,
+    facts:['Сфинкс: портрет Птолемея XII Авлета','Статуя жреца Исиды с сосудом Осириса','Корабль датирован 90 г. до н.э. – 130 г. н.э.'], rel:['goddio','martinez'] },
+
+  { id:'martinez', y:2005, date:'2004–2005 гг.', era:'search', g:0x13184, cred:2,
+    title:'Гипотеза Кэтлин Мартинес', place:'Тапосирис Магна',
+    short:'Доминиканский юрист-криминалист убеждает египетские власти начать поиски в храме Осириса к западу от Александрии.',
+    text:['Мартинес изучила около двадцати храмов вокруг Александрии и выбрала Тапосирис Магну, «Великую гробницу Осириса». Её логика: Клеопатра считалась живым воплощением Исиды, Антоний связывался с Осирисом, и пара могла желать погребения по мифу о воскресении.',
+          'В 2004 году она представила теорию Захи Хавассу, а в октябре 2005 года начались раскопки. Вскоре нашли закладные таблички на греческом и иероглифами, которые указывали на посвящение храма Исиде.'],
+    quote:{ t:'Если есть хотя бы один процент вероятности, что последняя царица Египта похоронена там, мой долг — искать её.', a:'Кэтлин Мартинес, 2009' },
+    facts:['Храм основан при Птолемее II, ~280–270 гг. до н.э.','Раскопки идут с октября 2005 г.','Большинство египтологов относятся к версии скептически'], rel:['burial','hawass2009','tunnel'] },
+
+  { id:'hawass2009', y:2009, date:'2009 г.', era:'search', g:0x131A3, cred:2,
+    title:'Монеты, бюст и некрополь', place:'Тапосирис Магна',
+    short:'Захи Хавасс объявляет о находках: монеты с профилем Клеопатры, алебастровая голова и десятки гробниц.',
+    text:['Команда нашла монеты с изображением царицы, алебастровую голову, которую Мартинес считает портретом Клеопатры, и некрополь из 27 гробниц.',
+          'Хавасс заявил, что если гробница пары будет найдена, это станет «самым важным открытием XXI века». Шум в прессе был огромный, но гробницу не нашли.'],
+    quote:{ t:'Это будет самое важное открытие XXI века.', a:'Захи Хавасс, 2009' },
+    facts:['27 скальных гробниц','Алебастровый бюст (атрибуция спорна)','Монеты с профилем Клеопатры'], rel:['martinez','goldtongue'] },
+
+  { id:'goldtongue', y:2021, date:'Январь 2021 г.', era:'finds', g:0x131F3, cred:3,
+    title:'Мумии с золотыми языками', place:'Тапосирис Магна',
+    short:'В 16 скальных погребениях найдены мумии с амулетами из золотой фольги в форме языка.',
+    text:['Амулеты клали в рот умершим, чтобы те могли говорить перед Осирисом на загробном суде. Одна мумия была украшена позолоченным изображением Осириса, другая короной-атеф и ожерельем с головой сокола.',
+          'Там же нашли погребальную маску женщины и восемь мраморных масок греко-римской эпохи. Находки показали, что Тапосирис был значимым погребальным местом.'],
+    quote:null,
+    facts:['16 погребальных шахт','Амулеты в форме языка из золотой фольги','Мраморные маски греко-римского времени'], rel:['hawass2009','tunnel'] },
+
+  { id:'tunnel', y:2022, date:'Ноябрь 2022 г.', era:'finds', g:0x13250, cred:3,
+    title:'Туннель длиной 1305 метров', place:'Под храмом Тапосирис Магна',
+    short:'На глубине 13 метров найден вырубленный в скале туннель, который ведёт к морю.',
+    text:['Туннель высотой около 2 метров министерство древностей назвало «геометрическим чудом». Мартинес сравнила его с туннелем Эвпалина на Самосе, одним из шедевров античной инженерии.',
+          'Часть туннеля затоплена. Внутри нашли керамику птолемеевского времени, рядом две алебастровые статуи. Главное: туннель указывает в сторону моря, где могли скрыться обрушенные части комплекса.'],
+    quote:null,
+    facts:['Длина: 1305 м','Глубина: 13 м · высота: ~2 м','Направлен к Средиземному морю'], rel:['goldtongue','port','quakes'] },
+
+  { id:'bust2024', y:2024, date:'Декабрь 2024 г.', era:'finds', g:0x131A3, cred:2,
+    title:'337 монет и спорная статуэтка', place:'Тапосирис Магна',
+    short:'Министерство сообщает о 337 монетах, перстне Хатхор и статуэтке женщины в диадеме.',
+    text:['Мартинес считает, что статуэтка изображает Клеопатру. Министерство отметило, что черты лица отличаются от известных портретов царицы и что это скорее другая царственная особа.',
+          'Найдены также известняковый бюст царя, бронзовый перстень с посвящением Хатхор и амулет-скарабей с надписью «Справедливость Ра воссияла».'],
+    quote:null,
+    facts:['337 монет, на многих профиль Клеопатры','Атрибуция статуэтки оспаривается','Керамика датирует постройки I в. до н.э.'], rel:['hawass2009','port'] },
+
+  { id:'port', y:2025, date:'18 сентября 2025 г.', era:'finds', g:0x13216, cred:2,
+    title:'Затонувший порт у Тапосириса', place:'Средиземное море у Тапосирис Магна',
+    short:'Мартинес и Роберт Баллард, первооткрыватель «Титаника», находят под водой гавань эпохи Клеопатры.',
+    text:['Сонарная съёмка вместе с ВМС Египта показала древнюю береговую линию примерно в 4 км от нынешней. Водолазы нашли якоря, амфоры, полированные полы и ряды колонн высотой больше 6 метров.',
+          'Участок «Салам-5» с базальтовым основанием, похожим на пьедесталы статуй храма, и три столба «Три сестры» стали главными целями подводных раскопок.'],
+    quote:{ t:'Никто не может сказать мне, что Клеопатры нет в Тапосирис Магна. Для этого нужно раскопать всё и не найти её.', a:'Кэтлин Мартинес, National Geographic, 2025' },
+    facts:['Партнёр: Роберт Баллард','Объекты: «Салам-5», «Три сестры»','Фильм National Geographic «Cleopatra’s Final Secret»'], rel:['tunnel','quakes','open'] },
+
+  { id:'open', y:2026, date:'2026 г.', era:'finds', g:0x132F9, cred:3,
+    title:'Дело остаётся открытым', place:'Александрия и Тапосирис Магна',
+    short:'Подводные раскопки продолжаются, а научное сообщество ждёт рецензируемых публикаций.',
+    text:['Большинство историков по-прежнему считают, что гробница была в Александрии, рядом с дворцом и храмом Исиды, как писал Плутарх. Сейчас эта зона лежит под водой и под современным городом.',
+          'Критики указывают, что гробницы других Птолемеев, тоже стоявшие в царском квартале, до сих пор не найдены, а результаты из Тапосириса пока почти не публиковались в рецензируемых журналах.'],
+    quote:{ t:'Истины же не знает никто.', a:'Плутарх — и спустя двадцать веков это всё ещё так' },
+    facts:['Гробница не найдена','Две главные версии: Александрия и Тапосирис','Поиски идут на суше и под водой'], rel:['port','mausoleum','burial'] }
+];
+</script>
+<script>
+/* =========================================================
+   ДАННЫЕ: ВЕРСИИ, КАРТА, ПЕРСОНЫ, УЛИКИ, ТЕСТ, ИСТОЧНИКИ
+   ========================================================= */
+const HYPS = [
+  { id:'alex', c:'#d9b25f', g:0x13250, tag:'Основная версия', title:'Царский квартал Александрии', support:85, supportLabel:'Большинство историков',
+    text:'По Плутарху, мавзолей стоял подле храма Исиды у дворцов на мысе Лохиас. Сегодня эта территория под водой и под застройкой современного города.',
+    pros:['Прямо следует из текстов Плутарха и Диона','Здесь стояли дворцы и гробницы Птолемеев','Умирающего Антония быстро донесли до мавзолея, значит, он был в городе'],
+    cons:['Квартал разорён в III в. и частично затоплен после 365 г.','Раскопки под водой и под городом крайне сложны','Следов мавзолея пока не найдено'] },
+  { id:'tapo', c:'#3fb8a7', g:0x132F9, tag:'Версия Кэтлин Мартинес', title:'Тапосирис Магна', support:25, supportLabel:'Меньшинство исследователей',
+    text:'Храм Осириса и Исиды в ≈45 км к западу от Александрии. Царица, «новая Исида», могла выбрать для себя и Антония-Осириса священное место воскресения.',
+    pros:['Символика мифа об Исиде и Осирисе','Монеты с профилем царицы и некрополь знати','Туннель к морю и затонувший порт'],
+    cons:['Противоречит античным текстам об Александрии','Под надзором Октавиана тело вряд ли увезли за 45 км','Мало рецензируемых публикаций'] },
+  { id:'sea', c:'#8193d4', g:0x13216, tag:'Новое направление · 2025', title:'Затонувшая часть Тапосириса', support:20, supportLabel:'Проверяется',
+    text:'Землетрясения обрушили часть храмового комплекса в море. Туннель длиной 1305 м и порт эпохи Птолемеев указывают на подводную зону «Салам-5».',
+    pros:['Землетрясения обрушили часть храма в море','Туннель направлен прямо к морю','Найден порт времён Клеопатры'],
+    cons:['Находки пока говорят о гавани, а не о гробнице','Сооружения скрыты толстыми слоями осадков','Подводные раскопки только начались'] },
+  { id:'soma', c:'#e6d3a3', g:0x13080, tag:'Царский некрополь', title:'Рядом с Семой Александра', support:40, supportLabel:'Допустимая',
+    text:'Птолемеи хоронили себя возле гробницы Александра Македонского. Мавзолей Клеопатры мог быть частью этого царского некрополя.',
+    pros:['Династическая традиция погребений у Семы','Октавиан посещал Сему и гробницы Птолемеев','Объясняет, почему гробницы исчезли вместе'],
+    cons:['Сама Сема утрачена к ≈400 г.','Плутарх говорит о храме Исиды, а не о Семе','Нет археологических подтверждений'] },
+  { id:'lost', c:'#d0583f', g:0x13193, tag:'Пессимистичная версия', title:'Гробница уничтожена', support:50, supportLabel:'Вполне вероятная',
+    text:'Мавзолей мог быть разграблен и разрушен ещё в древности: при Аврелиане, во время цунами 365 г. или при перестройках города.',
+    pros:['Брухейон разорён около 272 г.','Цунами 365 г. и проседание берега','Исчезла даже гробница Александра'],
+    cons:['Руины могли уцелеть под водой','Подводная археология уже нашла дворцы и статуи','Окончательно ничего не доказано'] }
+];
+
+const MARKERS = [
+  { id:'m-alex',  x:540, y:168, c:'#d9b25f', hyp:'alex', g:0x13250, title:'Царский квартал', sub:'Александрия · мыс Лохиас и Антиродос',
+    text:'Дворцы Птолемеев, храм Исиды и, по Плутарху, мавзолей Клеопатры. Часть квартала лежит под водой примерно на 5–6 м, где экспедиция Годдио нашла остров Антиродос и Тимониум.' },
+  { id:'m-soma',  x:516, y:200, c:'#e6d3a3', hyp:'soma', g:0x13080, title:'Сема (Сома)', sub:'Гробница Александра Македонского',
+    text:'Главная святыня Александрии и некрополь Птолемеев. Утрачена к концу IV века, местонахождение до сих пор неизвестно.' },
+  { id:'m-pharos',x:494, y:146, c:'#8193d4', hyp:null,  g:0x131F3, title:'Остров Фарос', sub:'Маяк — одно из семи чудес света',
+    text:'Маяк пострадал от серии землетрясений и окончательно рухнул в XIV веке. В 1477 году на его фундаменте построили крепость Кайт-бей.' },
+  { id:'m-tapo',  x:130, y:258, c:'#3fb8a7', hyp:'tapo', g:0x132F9, title:'Тапосирис Магна', sub:'Храм Осириса и Исиды · ≈45 км от Александрии',
+    text:'Храм основан при Птолемее II. С 2005 года здесь копает экспедиция Кэтлин Мартинес: монеты, бюсты, некрополь, мумии с золотыми языками и туннель длиной 1305 м.' },
+  { id:'m-port',  x:118, y:222, c:'#8193d4', hyp:'sea',  g:0x13216, title:'Затонувший порт', sub:'Зона «Салам-5» · открыт в 2025',
+    text:'Якоря, амфоры, полированные полы и колонны выше 6 м. Древняя береговая линия проходила примерно в 4 км от нынешней.' },
+  { id:'m-abukir',x:735, y:152, c:'#9fd36a', hyp:null,  g:0x131A3, title:'Абукирский залив', sub:'Каноп и Тонис-Гераклион',
+    text:'Затонувшие города дельты, исследованные подводными археологами. Они показывают, что берег Египта на самом деле поглощал целые города.' }
+];
+
+const ROLES = {
+  figure:      { name:'Участники событий', c:'#d0583f' },
+  chronicler:  { name:'Летописцы',         c:'#a8812f' },
+  investigator:{ name:'Следователи',       c:'#2f8f82' }
+};
+
+const PEOPLE = [
+  { id:'cleo', role:'figure', g:0x132F9, name:'Клеопатра VII', yrs:'69–30 гг. до н.э.', stamp:'Место погребения неизвестно',
+    short:'Последняя правительница династии Птолемеев. Дипломат, полиглот, «новая Исида».',
+    bio:['Правила Египтом 21 год, лавируя между гражданскими войнами Рима. Союзы с Цезарем и Антонием были для неё прежде всего способом сохранить независимость царства.',
+         'Римская пропаганда изобразила её роковой соблазнительницей. Современные исследователи всё чаще видят в ней образованную и расчётливую правительницу.'],
+    quote:{ t:'Прекрасно сделано и достойно наследницы стольких царей.', a:'Хармион над телом царицы · Плутарх, «Антоний», 85' }, rel:['birth','death','burial'] },
+  { id:'antony', role:'figure', g:0x13300, name:'Марк Антоний', yrs:'83–30 гг. до н.э.', stamp:'Погребён с царицей',
+    short:'Римский полководец и триумвир, союзник и муж Клеопатры.',
+    bio:['Соратник Цезаря, после его гибели правил восточной частью Римской державы. Поражение при Акции решило его судьбу.',
+         'Умер в мавзолее Клеопатры на её руках. Где бы ни была гробница царицы, его останки, по всей вероятности, лежат там же.'],
+    quote:null, rel:['tarsus','actium','antony'] },
+  { id:'octavian', role:'figure', g:0x13080, name:'Октавиан Август', yrs:'63 г. до н.э. – 14 г. н.э.', stamp:'Под подозрением',
+    short:'Победитель, решивший судьбу царицы и её погребения.',
+    bio:['Октавиан разрешил совместное погребение и приказал достроить гробницу. Значит, он точно знал, где она находится.',
+         'Некоторые историки допускают, что смерть царицы была ему выгоднее её участия в триумфе. Это одна из спорных версий «дела».'],
+    quote:{ t:'Я хотел видеть царя, а не мертвецов.', a:'Ответ на предложение осмотреть гробницы Птолемеев · Кассий Дион, LI, 16' }, rel:['capture','burial','suetonius'] },
+  { id:'caesar', role:'figure', g:0x131F3, name:'Гай Юлий Цезарь', yrs:'100–44 гг. до н.э.', stamp:'Союзник',
+    short:'Римский диктатор, вернувший Клеопатре трон.',
+    bio:['Вмешался в династический спор и после Александрийской войны утвердил Клеопатру на престоле.','Признавал ли он Цезариона своим сыном, историки спорят до сих пор.'],
+    quote:null, rel:['caesar','caesarion','ides'] },
+  { id:'caesarion', role:'figure', g:0x13193, name:'Цезарион', yrs:'47–30 гг. до н.э.', stamp:'Устранён',
+    short:'Птолемей XV, сын Клеопатры и, вероятно, Цезаря.',
+    bio:['Формально последний фараон Египта. Мать пыталась спасти его, отправив к Красному морю.','Его убили по приказу Октавиана. По Плутарху, Октавиану советовали: «Нехорошо, когда много Цезарей».'],
+    quote:null, rel:['caesarion','burial'] },
+  { id:'iras', role:'figure', g:0x13184, name:'Ирада и Хармион', yrs:'† август 30 г. до н.э.', stamp:'Свидетели смерти',
+    short:'Служанки, которые умерли вместе с царицей.',
+    bio:['Они помогали втаскивать раненого Антония в окно мавзолея и были рядом в последние минуты Клеопатры.','Римские посланники застали Ираду уже мёртвой, а Хармион, умирая, поправляла диадему на голове госпожи.'],
+    quote:null, rel:['antony','death'] },
+  { id:'strabo', role:'chronicler', g:0x13184, name:'Страбон', yrs:'≈ 64 г. до н.э. – ≈ 24 г. н.э.', stamp:'Видел Александрию',
+    short:'Греческий географ, автор описания Александрии вскоре после гибели царицы.',
+    bio:['Жил в Александрии в 20-х годах до н.э. в свите префекта Элия Галла.','Подробно описал царский квартал, но о мавзолее Клеопатры не сказал ни слова.'],
+    quote:null, rel:['strabo'] },
+  { id:'plutarch', role:'chronicler', g:0x133DB, name:'Плутарх', yrs:'≈ 46 – после 119 г. н.э.', stamp:'Главный источник',
+    short:'Автор «Сравнительных жизнеописаний» и самого подробного рассказа о смерти царицы.',
+    bio:['Пользовался записками Олимпа, врача Клеопатры.','Его фраза о мавзолее «подле храма Исиды» остаётся главной подсказкой следствия.'],
+    quote:{ t:'Истины же не знает никто.', a:'«Антоний», 86' }, rel:['plutarch','mausoleum'] },
+  { id:'dio', role:'chronicler', g:0x133DB, name:'Светоний и Кассий Дион', yrs:'II–III вв. н.э.', stamp:'Подтверждают',
+    short:'Римские историки: недостроенная гробница и совместное бальзамирование.',
+    bio:['Светоний сообщает, что Август велел достроить гробницу пары.','Дион пишет об уколах на руке и о том, что тела забальзамировали и положили в одну гробницу.'],
+    quote:null, rel:['suetonius','dio'] },
+  { id:'martinez', role:'investigator', g:0x132F9, name:'Кэтлин Мартинес', yrs:'в поиске с 2005 г.', stamp:'Ведёт раскопки',
+    short:'Доминиканский юрист-криминалист, ставшая археологом. Автор версии Тапосириса.',
+    bio:['Двадцать лет руководит египетско-доминиканской миссией в Тапосирис Магна.','На её счету монеты, некрополь, туннель длиной 1305 м и затонувший порт, найденный вместе с Баллардом.'],
+    quote:{ t:'Для меня это вопрос времени.', a:'National Geographic, 2025' }, rel:['martinez','tunnel','port'] },
+  { id:'hawass', role:'investigator', g:0x13250, name:'Захи Хавасс', yrs:'р. 1947', stamp:'Выдал разрешение',
+    short:'Египтолог, бывший глава Высшего совета древностей Египта.',
+    bio:['В 2004–2005 годах поддержал гипотезу Мартинес и разрешил раскопки.','В 2009 году назвал возможное обнаружение гробницы «самым важным открытием XXI века».'],
+    quote:null, rel:['hawass2009','martinez'] },
+  { id:'goddio', role:'investigator', g:0x13216, name:'Франк Годдио', yrs:'р. 1947', stamp:'Подводный архив',
+    short:'Французский подводный археолог, исследователь затонувшей Александрии.',
+    bio:['С 1990-х годов картографирует Великую гавань Александрии.','Нашёл Антиродос, дворец, храм Исиды и сфинкса с лицом Птолемея XII.'],
+    quote:null, rel:['goddio','sphinx'] },
+  { id:'ballard', role:'investigator', g:0x131A3, name:'Роберт Баллард', yrs:'р. 1942', stamp:'Сонар и глубины',
+    short:'Океанограф, нашедший «Титаник» в 1985 году.',
+    bio:['По приглашению Мартинес провёл сонарную съёмку дна у Тапосириса вместе с ВМС Египта.','Составил карту около 10 км подводного рельефа с портом и древним берегом.'],
+    quote:null, rel:['port'] }
+];
+
+const EV_CATS = { text:'Тексты', artifact:'Артефакты', structure:'Сооружения', nature:'Катастрофы' };
+const BUCKETS = {
+  alex:{ name:'Александрия, царский квартал', c:'#d9b25f' },
+  tapo:{ name:'Тапосирис Магна (суша или море)', c:'#3fb8a7' },
+  lost:{ name:'Гробница уничтожена', c:'#d0583f' }
+};
+
+const EVIDENCE = [
+  { id:'e1', cat:'text', g:0x133DB, year:'≈ 100–120 н.э.', place:'Плутарх', title:'«Подле храма Исиды»',
+    short:'Плутарх прямо пишет, что мавзолей примыкал к храму Исиды у дворца.', full:'Это самое конкретное указание на место во всех источниках. Храм Исиды, вероятнее всего, стоял в царском квартале Александрии.', w:{alex:3,tapo:0,lost:0}, ev:'mausoleum' },
+  { id:'e2', cat:'text', g:0x133DB, year:'≈ 121 н.э.', place:'Светоний', title:'Недостроенная гробница',
+    short:'Октавиан велел достроить усыпальницу, начатую парой.', full:'Строительство под контролем римлян означает, что гробница стояла там, где у них была власть, то есть в столице.', w:{alex:2,tapo:0,lost:0}, ev:'suetonius' },
+  { id:'e3', cat:'text', g:0x13080, year:'1 авг. 30 до н.э.', place:'Плутарх', title:'Окно и верёвки',
+    short:'Умирающего Антония быстро донесли до мавзолея и подняли в окно.', full:'Раненого Антония принесли к мавзолею за короткое время, а это возможно только в пределах города.', w:{alex:2,tapo:0,lost:0}, ev:'antony' },
+  { id:'e4', cat:'text', g:0x13300, year:'30 до н.э.', place:'Плутарх, Дион', title:'Римская охрана',
+    short:'Царица и её тело находились под надзором людей Октавиана.', full:'Тайно увезти тело за 45 км под надзором римлян было бы крайне трудно. Это довод против Тапосириса.', w:{alex:2,tapo:0,lost:0}, ev:'capture' },
+  { id:'e5', cat:'text', g:0x132F9, year:'I в. до н.э.', place:'Культ', title:'Новая Исида',
+    short:'Клеопатра отождествляла себя с Исидой, Антоний связывался с Осирисом.', full:'Главный символический довод Мартинес: погребение в храме Осириса повторяло бы миф о воскресении. Но храмы Исиды были и в Александрии.', w:{alex:1,tapo:2,lost:0}, ev:'martinez' },
+  { id:'e6', cat:'artifact', g:0x131F3, year:'2005–2024', place:'Тапосирис Магна', title:'337 монет',
+    short:'Монеты эпохи Птолемеев, на многих профиль Клеопатры.', full:'Монеты доказывают активность храма в её правление. Само по себе это не указывает на погребение.', w:{alex:0,tapo:2,lost:0}, ev:'bust2024' },
+  { id:'e7', cat:'artifact', g:0x131A3, year:'2009, 2024', place:'Тапосирис Магна', title:'Спорные портреты',
+    short:'Алебастровая голова и статуэтка в диадеме.', full:'Мартинес видит в них Клеопатру. Министерство и многие учёные сомневаются: черты не совпадают с известными портретами.', w:{alex:0,tapo:1,lost:0}, ev:'hawass2009' },
+  { id:'e8', cat:'structure', g:0x13250, year:'2009–2021', place:'Тапосирис Магна', title:'Некрополь знати',
+    short:'27 гробниц, мумии с золотыми языками, ориентированные к храму.', full:'По Мартинес, знать стремилась лечь рядом с кем-то очень важным. Скептики отвечают, что это обычная практика у крупных храмов.', w:{alex:0,tapo:2,lost:0}, ev:'goldtongue' },
+  { id:'e9', cat:'structure', g:0x13216, year:'2022', place:'Тапосирис Магна', title:'Туннель длиной 1305 м',
+    short:'Вырублен на глубине 13 м и ведёт к морю.', full:'Инженерное чудо, сравнимое с туннелем Эвпалина. Его назначение не установлено: это может быть и водовод.', w:{alex:0,tapo:2,lost:0}, ev:'tunnel' },
+  { id:'e10', cat:'structure', g:0x13216, year:'2025', place:'Море у Тапосириса', title:'Порт «Салам-5»',
+    short:'Якоря, амфоры, колонны выше 6 м, древний берег.', full:'Подтверждает, что Тапосирис был крупным портом. Гробницу под водой ещё предстоит найти.', w:{alex:0,tapo:2,lost:0}, ev:'port' },
+  { id:'e11', cat:'structure', g:0x13300, year:'1996–1998', place:'Гавань Александрии', title:'Подводный царский квартал',
+    short:'Антиродос, дворец, храм Исиды, Тимониум.', full:'Руины города Клеопатры сохранились под водой. Значит, остатки мавзолея тоже могут там лежать.', w:{alex:2,tapo:0,lost:0}, ev:'goddio' },
+  { id:'e12', cat:'nature', g:0x13193, year:'≈ 272', place:'Брухейон', title:'Разорение при Аврелиане',
+    short:'Дворцовый квартал опустошён во время войны.', full:'Если мавзолей стоял в Брухейоне, его могли разграбить и разрушить уже в III веке.', w:{alex:0,tapo:0,lost:3}, ev:'aurelian' },
+  { id:'e13', cat:'nature', g:0x13216, year:'365–1303', place:'Побережье', title:'Цунами и землетрясения',
+    short:'Цунами 365 г. и не менее 23 землетрясений.', full:'Стихия разрушила и затопила царский квартал и часть Тапосириса. Гробница могла погибнуть или уйти под воду.', w:{alex:1,tapo:1,lost:2}, ev:'tsunami' },
+  { id:'e14', cat:'text', g:0x13080, year:'≈ 400', place:'Иоанн Златоуст', title:'Исчезновение Семы',
+    short:'К концу IV в. никто не знал, где гробница Александра.', full:'Если пропала главная святыня города, то и мавзолей Клеопатры, скорее всего, был утрачен ещё в древности.', w:{alex:0,tapo:0,lost:2}, ev:'chrysostom' }
+];
+
+const QUIZ = [
+  { q:'Рядом с каким храмом, по Плутарху, стоял мавзолей Клеопатры?', o:['Храм Осириса','Храм Исиды','Серапеум','Храм Посейдона'], a:1,
+    e:'Плутарх («Антоний», 74) пишет, что гробница стояла подле храма Исиды. Это главная подсказка «александрийской» версии.' },
+  { q:'Кто приказал достроить гробницу Антония и Клеопатры?', o:['Цезарион','Агриппа','Октавиан','Аполлодор'], a:2,
+    e:'Светоний сообщает, что Октавиан даровал паре общее погребение и велел достроить начатую усыпальницу.' },
+  { q:'Как умирающий Антоний попал в запертый мавзолей?', o:['Через подземный ход','Его подняли на верёвках через окно','Римляне выломали дверь','Его принесли через храм Исиды'], a:1,
+    e:'Клеопатра и две служанки втянули его на верёвках через верхнее окно, двери были заперты.' },
+  { q:'Какой длины туннель нашли под храмом Тапосирис Магна в 2022 году?', o:['130 м','305 м','1305 м','3050 м'], a:2,
+    e:'1305 метров на глубине 13 м. Министерство назвало его «геометрическим чудом».' },
+  { q:'Что произошло 21 июля 365 года?', o:['Извержение Везувия','Цунами после землетрясения у Крита','Пожар Библиотеки','Строительство Фароса'], a:1,
+    e:'Волна, описанная Аммианом Марцеллином, ударила по Александрии. Позже часть царского квартала ушла под воду.' },
+  { q:'Кто вместе с Кэтлин Мартинес исследовал затонувший порт в 2025 году?', o:['Франк Годдио','Говард Картер','Роберт Баллард','Захи Хавасс'], a:2,
+    e:'Роберт Баллард, известный находкой «Титаника», провёл сонарную съёмку вместе с ВМС Египта.' },
+  { q:'Какой автор писал, что на теле царицы нашли лишь «лёгкие уколы на руке»?', o:['Страбон','Кассий Дион','Светоний','Аммиан Марцеллин'], a:1,
+    e:'Кассий Дион («Римская история», LI, 14) упоминает уколы и версию с отравленной шпилькой.' },
+  { q:'Как переводится название «Тапосирис Магна»?', o:['Великая гробница Осириса','Порт царицы','Город Исиды','Храм солнца'], a:0,
+    e:'Тапосирис означает «гробница Осириса», Магна — «великая». Название стало одним из доводов Мартинес.' }
+];
+const RANKS = [
+  { min:0, t:'Ученик писца', g:0x13184, d:'Начало положено. Загляните в хронологию: там ответы на все вопросы.' },
+  { min:4, t:'Жрец храма Исиды', g:0x132F9, d:'Хорошее знание дела. Ещё немного, и вам доверят ключи от архива.' },
+  { min:7, t:'Великий визирь расследований', g:0x13080, d:'Блестяще! Вы готовы возглавить экспедицию в Тапосирис Магна.' }
+];
+
+const SOURCES = {
+  ancient:[
+    { when:'≈ 20 г. до н.э.', title:'Страбон. «География», кн. XVII', p:'Описание Александрии: дворцы, Сема, Антиродос, Тимониум. Две версии смерти царицы.', q:'…от укуса аспида или, как говорят иные, отравленной мазью.' },
+    { when:'≈ 100–120 гг.', title:'Плутарх. «Антоний», 74–86', p:'Мавзолей у храма Исиды, смерть Антония, пленение и гибель Клеопатры, погребение вместе.', q:'Истины же не знает никто.' },
+    { when:'≈ 121 г.', title:'Светоний. «Божественный Август», 17', p:'Октавиан разрешает совместное погребение и велит достроить гробницу.', q:'…приказал достроить гробницу, начатую ими самими.' },
+    { when:'≈ 200–230 гг.', title:'Кассий Дион. «Римская история», LI', p:'Версии смерти, включая шпильку. Бальзамирование и погребение в одной гробнице.', q:'Никто достоверно не знает, как она погибла.' },
+    { when:'≈ 390 г.', title:'Аммиан Марцеллин. «Деяния», XXVI', p:'Описание цунами 365 года и упоминание о гибели Брухейона.', q:'Корабли оказались на крышах домов…' },
+    { when:'≈ 400 г.', title:'Иоанн Златоуст. Беседы', p:'Риторический вопрос о забытой гробнице Александра.', q:'Где гробница Александра? Покажи мне её…' }
+  ],
+  modern:[
+    { when:'1996–1998', title:'Экспедиция Франка Годдио', p:'Картография затонувшего царского квартала Александрии, книга «Alexandria: The Submerged Royal Quarters» (1998).' },
+    { when:'2009', title:'Высший совет древностей Египта', p:'Объявление о находках в Тапосирис Магна: монеты, бюст, некрополь из 27 гробниц.' },
+    { when:'Январь 2021', title:'Министерство туризма и древностей Египта', p:'16 погребений с мумиями и амулетами в форме золотых языков.' },
+    { when:'Ноябрь 2022', title:'Министерство · CNN · Smithsonian', p:'Туннель длиной 1305 м на глубине 13 м под храмом Тапосирис Магна.' },
+    { when:'Декабрь 2024', title:'Министерство туризма и древностей Египта', p:'337 монет, статуэтка женщины в диадеме (атрибуция оспаривается), перстень Хатхор.' },
+    { when:'Сентябрь 2025', title:'National Geographic · CBS News · CNN', p:'Затонувший порт у Тапосириса (Мартинес и Баллард). Документальный фильм «Cleopatra’s Final Secret».' }
+  ]
+};
+</script>
+<style>
+.tl-card,.dossier,.ev,.flip,.marker{cursor:pointer}
+.tl-card:focus-visible,.dossier:focus-visible,.ev:focus-visible,.flip:focus-visible,.chip:focus-visible,.btn:focus-visible,.opt:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.scrub{touch-action:none}
+.stamp{max-width:56%;text-align:center;line-height:1.3}
+.btn[disabled]{pointer-events:none}
+</style>
+<script>
+/* =========================================================
+   ЛОГИКА ПРИЛОЖЕНИЯ (чистый JavaScript)
+   ========================================================= */
+(function () {
+  'use strict';
+  const $  = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const G  = cp => String.fromCodePoint(cp);
+  const plural = (n, f) => { n = Math.abs(n) % 100; const d = n % 10; if (n > 10 && n < 20) return f[2]; if (d > 1 && d < 5) return f[1]; if (d === 1) return f[0]; return f[2]; };
+  const credHTML = (n, c) => `<span class="cred" style="--c:${c}">${[1,2,3].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>`;
+  const CRED_TXT = ['', 'спорно', 'вероятно', 'надёжно'];
+
+  /* ---------- Появление при прокрутке ---------- */
+  const revealIO = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); revealIO.unobserve(en.target); } });
+  }, { threshold: .12 });
+  const observeReveal = () => $$('.reveal:not(.in)').forEach(el => revealIO.observe(el));
+
+  /* ---------- Главная: картуш, счётчик, пыль ---------- */
+  const CART = [0x1320E,0x130ED,0x131CB,0x1336F,0x132AA,0x1313F,0x130A7,0x1308B,0x1313F,0x133CF,0x13187];
+  $('#cartouche').innerHTML = CART.map((c, i) => `<span style="animation-delay:${.3 + i * .12}s">${G(c)}</span>`).join('');
+  $('#footGlyphs').textContent = [0x132F9,0x13080,0x131A3,0x131F3,0x132BD].map(G).join(' ');
+
+  const yearsLost = new Date().getFullYear() + 30 - 1; // года «0» не было
+  let counted = false;
+  function countUp() {
+    if (counted) return; counted = true;
+    const el = $('#yearsLost'), t0 = performance.now(), dur = 1800;
+    const tick = now => { const k = Math.min(1, (now - t0) / dur); el.textContent = Math.round(yearsLost * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }
+
+  const cv = $('#dust'), ctx = cv.getContext('2d');
+  let P = [], dustOn = false, dpr = 1;
+  const newP = (w, h, init) => ({ x: Math.random() * w, y: init ? Math.random() * h : h + 10, r: Math.random() * 1.8 + .3,
+    vy: -(Math.random() * .35 + .08), vx: (Math.random() - .5) * .25, a: Math.random() * .6 + .2, tw: Math.random() * 6.28 });
+  function sizeDust() {
+    const r = cv.getBoundingClientRect(); if (!r.width) return;
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = r.width * dpr; cv.height = r.height * dpr;
+    const n = Math.min(150, Math.floor(r.width * r.height / 8000));
+    P = Array.from({ length: n }, () => newP(r.width, r.height, true));
+  }
+  function dust() {
+    if (!dustOn) return;
+    const w = cv.width / dpr, h = cv.height / dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+    for (let i = 0; i < P.length; i++) {
+      const p = P[i]; p.x += p.vx; p.y += p.vy; p.tw += .03;
+      if (p.y < -10) P[i] = newP(w, h, false);
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283);
+      ctx.fillStyle = `rgba(243,213,140,${p.a * (.55 + .45 * Math.sin(p.tw))})`; ctx.fill();
+    }
+    dustRaf = requestAnimationFrame(dust);
+  }
+  let dustRaf = 0;
+  function startDust() { if (dustOn) return; sizeDust(); dustOn = true; cancelAnimationFrame(dustRaf); dustRaf = requestAnimationFrame(dust); }
+  function stopDust() { dustOn = false; cancelAnimationFrame(dustRaf); }
+
+  /* =========================================================
+     ХРОНОЛОГИЯ
+     ========================================================= */
+  const vp = $('#tlViewport'), track = $('#tlTrack');
+  const tl = { filter: 'all', q: '', vertical: window.innerWidth < 760, list: [], cur: 0, tour: null };
+
+  // фильтры по эпохам
+  (function buildFilters() {
+    const f = $('#tlFilters');
+    const list = [['all', 'Все эпохи', '#d9b25f']].concat(Object.entries(ERAS).map(([k, v]) => [k, v.name, v.hex]));
+    f.innerHTML = list.map(([k, n, c]) => `<button class="chip ${k === 'all' ? 'active' : ''}" data-f="${k}" style="--c:${c}"><i></i>${n}</button>`).join('');
+    f.addEventListener('click', e => {
+      const b = e.target.closest('[data-f]'); if (!b) return;
+      tl.filter = b.dataset.f; $$('.chip', f).forEach(x => x.classList.toggle('active', x === b));
+      stopTour(); renderTimeline();
+    });
+  })();
+
+  function yearsBetween(a, b) { let d = b - a; if (a < 0 && b > 0) d -= 1; return Math.round(d); }
+
+  function renderTimeline() {
+    const q = tl.q.trim().toLowerCase();
+    tl.list = EVENTS.filter(e => (tl.filter === 'all' || e.era === tl.filter) &&
+      (!q || [e.title, e.short, e.date, e.place, e.text.join(' '), e.facts.join(' ')].join(' ').toLowerCase().includes(q)));
+    let html = '', lastEra = null, lastY = null, side = 0;
+    tl.list.forEach((e, i) => {
+      const era = ERAS[e.era];
+      if (e.era !== lastEra) {
+        html += `<div class="tl-era" data-era="${e.era}" style="--c:${era.hex}"><div><span class="glyph">${G(era.g)}</span><b>${era.name}</b><small>${era.range}</small></div></div>`;
+        lastEra = e.era;
+      } else if (lastY !== null) {
+        let gap = yearsBetween(lastY, e.y);
+        if (gap >= 120) { gap = Math.round(gap / 10) * 10; html += `<div class="tl-gap" data-era="${e.era}"><span>≈ ${gap} ${plural(gap, ['год','года','лет'])}<br>тишины</span></div>`; }
+      }
+      const up = side++ % 2 === 0;
+      html += `<div class="tl-item ${up ? 'up' : 'down'}" data-i="${i}" data-era="${e.era}" style="--c:${era.hex}">
+          <span class="tl-node"></span><span class="tl-date">${e.date}</span>
+          <div class="tl-card" role="button" tabindex="0" data-id="${e.id}" aria-label="${e.date}: ${e.title}">
+            <span class="cat"><span>${era.name}</span><span class="glyph">${G(e.g)}</span></span>
+            <h3>${e.title}</h3><p>${e.short}</p>
+            <span class="more">Открыть дело → ${credHTML(e.cred, era.hex)}</span>
+          </div></div>`;
+      lastY = e.y;
+    });
+    track.innerHTML = html;
+    $('#tlEmpty').style.display = tl.list.length ? 'none' : 'block';
+    $('#tlCount').textContent = `Событий: ${tl.list.length} из ${EVENTS.length}` + (tl.vertical ? '' : ' · перетаскивайте ленту мышью');
+    vp.scrollLeft = 0; tl.cur = 0;
+    if (tl.vertical) { const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .15 }); $$('.tl-item', track).forEach(el => io.observe(el)); }
+    requestAnimationFrame(() => { buildScrub(); updateTL(); });
+  }
+
+  const items = () => $$('.tl-item', track);
+  const centerOf = el => el.offsetLeft + el.offsetWidth / 2;
+
+  function goTo(idx, smooth = true) {
+    const its = items(); if (!its.length) return;
+    idx = Math.max(0, Math.min(its.length - 1, idx));
+    const el = its[idx];
+    if (tl.vertical) el.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'center' });
+    else vp.scrollTo({ left: centerOf(el) - vp.clientWidth / 2, behavior: smooth ? 'smooth' : 'auto' });
+    el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse');
+    tl.cur = idx;
+  }
+
+  function updateTL() {
+    const its = items();
+    if (!its.length) { $('#tlNow').textContent = '—'; updateThumb(); return; }
+    let best = 0, bd = Infinity;
+    if (!tl.vertical) {
+      const c = vp.scrollLeft + vp.clientWidth / 2;
+      its.forEach((el, i) => { const d = Math.abs(centerOf(el) - c); if (d < bd) { bd = d; best = i; } });
+    } else {
+      const c = window.innerHeight / 2;
+      its.forEach((el, i) => { const r = el.getBoundingClientRect(); const d = Math.abs(r.top + r.height / 2 - c); if (d < bd) { bd = d; best = i; } });
+    }
+    its.forEach((el, i) => el.classList.toggle('current', i === best));
+    tl.cur = best;
+    const ev = tl.list[+its[best].dataset.i];
+    if (ev) $('#tlNow').textContent = ev.date;
+    updateThumb();
+  }
+  let tlRaf = 0;
+  const scheduleTL = () => { if (tlRaf) return; tlRaf = requestAnimationFrame(() => { tlRaf = 0; updateTL(); }); };
+  vp.addEventListener('scroll', scheduleTL, { passive: true });
+
+  /* ползунок-скраббер с цветными сегментами эпох */
+  function buildScrub() {
+    const W = track.scrollWidth, bar = $('#scrubBar'), labels = $('#scrubLabels');
+    if (!W || tl.vertical || !tl.list.length) { bar.innerHTML = ''; labels.innerHTML = ''; return; }
+    const segs = []; let cur = null;
+    Array.from(track.children).forEach(ch => {
+      const era = ch.dataset.era; if (!era) return;
+      const end = ch.offsetLeft + ch.offsetWidth;
+      if (!cur || cur.era !== era) { cur = { era, start: ch.offsetLeft, end }; segs.push(cur); } else cur.end = end;
+    });
+    if (segs.length) { segs[0].start = 0; segs[segs.length - 1].end = W; for (let i = 1; i < segs.length; i++) segs[i].start = segs[i - 1].end; }
+    bar.innerHTML = segs.map(s => `<div title="${ERAS[s.era].name}" style="width:${(s.end - s.start) / W * 100}%;background:${ERAS[s.era].hex}"></div>`).join('');
+    labels.innerHTML = segs.map(s => `<span style="width:${(s.end - s.start) / W * 100}%">${ERAS[s.era].name}</span>`).join('');
+    updateThumb();
+  }
+  function updateThumb() {
+    const th = $('#scrubThumb'), sw = vp.scrollWidth || 1;
+    if (tl.vertical || !tl.list.length) { th.style.display = 'none'; return; }
+    th.style.display = '';
+    th.style.left = (vp.scrollLeft / sw * 100) + '%';
+    th.style.width = Math.max(3, vp.clientWidth / sw * 100) + '%';
+  }
+  const scrub = $('#scrub'); let sDrag = false;
+  function scrubTo(x) {
+    const r = $('#scrubBar').getBoundingClientRect();
+    const f = Math.min(1, Math.max(0, (x - r.left) / r.width));
+    vp.scrollLeft = f * vp.scrollWidth - vp.clientWidth / 2;
+  }
+  scrub.addEventListener('pointerdown', e => { sDrag = true; scrub.setPointerCapture(e.pointerId); scrubTo(e.clientX); stopTour(); });
+  scrub.addEventListener('pointermove', e => { if (sDrag) scrubTo(e.clientX); });
+  scrub.addEventListener('pointerup', () => { sDrag = false; });
+  scrub.addEventListener('pointercancel', () => { sDrag = false; });
+
+  /* перетаскивание мышью с инерцией */
+  const drag = { on: false, x: 0, sl: 0, moved: 0, v: 0, lx: 0, lt: 0, raf: 0 };
+  vp.addEventListener('pointerdown', e => {
+    if (tl.vertical || e.pointerType !== 'mouse' || e.button !== 0) return;
+    cancelAnimationFrame(drag.raf);
+    Object.assign(drag, { on: true, x: e.clientX, sl: vp.scrollLeft, moved: 0, v: 0, lx: e.clientX, lt: performance.now() });
+    stopTour();
+  });
+  window.addEventListener('pointermove', e => {
+    if (!drag.on) return;
+    const dx = e.clientX - drag.x;
+    drag.moved = Math.max(drag.moved, Math.abs(dx));
+    if (drag.moved > 5) vp.classList.add('dragging');
+    vp.scrollLeft = drag.sl - dx;
+    const now = performance.now(), dt = Math.max(1, now - drag.lt);
+    drag.v = (e.clientX - drag.lx) / dt; drag.lx = e.clientX; drag.lt = now;
+  });
+  window.addEventListener('pointerup', () => {
+    if (!drag.on) return; drag.on = false;
+    vp.classList.remove('dragging');
+    let v = drag.v * 16;
+    const step = () => { if (Math.abs(v) < .4) return; vp.scrollLeft -= v; v *= .94; drag.raf = requestAnimationFrame(step); };
+    if (drag.moved > 5) step();
+  });
+  /* колесо мыши → горизонтальная прокрутка */
+  vp.addEventListener('wheel', e => {
+    if (tl.vertical || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+    const max = vp.scrollWidth - vp.clientWidth;
+    if ((e.deltaY < 0 && vp.scrollLeft <= 0) || (e.deltaY > 0 && vp.scrollLeft >= max - 1)) return;
+    e.preventDefault(); vp.scrollLeft += e.deltaY * 1.1; stopTour();
+  }, { passive: false });
+
+  $('#tlPrev').addEventListener('click', () => { stopTour(); goTo(tl.cur - 1); });
+  $('#tlNext').addEventListener('click', () => { stopTour(); goTo(tl.cur + 1); });
+
+  let sTimer = 0;
+  $('#tlSearch').addEventListener('input', e => { clearTimeout(sTimer); sTimer = setTimeout(() => { tl.q = e.target.value; stopTour(); renderTimeline(); }, 180); });
+
+  function setView(vertical) {
+    tl.vertical = vertical;
+    $('#tl').classList.toggle('vertical', vertical);
+    $('#tlView').textContent = vertical ? '⇆ Горизонтально' : '⇅ Вертикально';
+    $('#scrub').style.display = vertical ? 'none' : '';
+    stopTour(); renderTimeline();
+  }
+  $('#tlView').addEventListener('click', () => setView(!tl.vertical));
+
+  /* автотур */
+  function startTour() {
+    const btn = $('#tlTour'); btn.classList.add('on'); btn.textContent = '❚❚ Пауза';
+    goTo(tl.cur);
+    tl.tour = setInterval(() => { const n = items().length; if (!n) return stopTour(); goTo(tl.cur + 1 >= n ? 0 : tl.cur + 1); }, 3200);
+  }
+  function stopTour() { if (!tl.tour) return; clearInterval(tl.tour); tl.tour = null; const btn = $('#tlTour'); btn.classList.remove('on'); btn.textContent = '▶ Автотур'; }
+  $('#tlTour').addEventListener('click', () => tl.tour ? stopTour() : startTour());
+
+  /* =========================================================
+     МОДАЛЬНЫЕ ОКНА
+     ========================================================= */
+  const modal = $('#modal'), box = $('#modalBox'), content = $('#modalContent');
+  let mState = { type: null }, lastFocus = null;
+
+  function openModal() {
+    if (!modal.classList.contains('open')) {
+      lastFocus = document.activeElement;
+      modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => $('#modalClose').focus({ preventScroll: true }), 60);
+    }
+    box.scrollTop = 0;
+  }
+  function closeModal() {
+    if (!modal.classList.contains('open')) return;
+    modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = ''; mState = { type: null };
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  $('#modalClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+
+  function relButtons(ids) {
+    const rel = (ids || []).map(id => EVENTS.find(e => e.id === id)).filter(Boolean);
+    return rel.length ? `<h4>Связанные события</h4><div class="rel">${rel.map(r => `<button data-rel="${r.id}">${r.date} · ${r.title}</button>`).join('')}</div>` : '';
+  }
+
+  function openEvent(id) {
+    const list = tl.list.some(e => e.id === id) ? tl.list : EVENTS;
+    mState = { type: 'event', list, idx: list.findIndex(e => e.id === id) };
+    renderEventModal(); openModal();
+  }
+  function navEvent(d) {
+    if (mState.type !== 'event') return;
+    const n = mState.idx + d; if (n < 0 || n >= mState.list.length) return;
+    mState.idx = n; renderEventModal(); box.scrollTop = 0;
+  }
+  function renderEventModal() {
+    const { list, idx } = mState, e = list[idx], era = ERAS[e.era];
+    box.style.setProperty('--c', era.hex);
+    content.innerHTML = `
+      <div class="m-progress"><div style="width:${(idx + 1) / list.length * 100}%"></div></div>
+      <div class="m-hero">
+        <span class="bigglyph">${G(e.g)}</span>
+        <div class="m-date">${e.date}</div>
+        <h2>${e.title}</h2>
+        <div class="m-meta">
+          <span>⌖ ${e.place}</span>
+          <span style="color:${era.hex}">● ${era.name}</span>
+          <span>Достоверность ${credHTML(e.cred, era.hex)} ${CRED_TXT[e.cred]}</span>
+        </div>
+      </div>
+      <div class="m-body">
+        <div>${e.text.map(p => `<p>${p}</p>`).join('')}
+          ${e.quote ? `<div class="quote">${e.quote.t}<cite>— ${e.quote.a}</cite></div>` : ''}</div>
+        <div><h4>Ключевые факты</h4><ul class="facts">${e.facts.map(f => `<li>${f}</li>`).join('')}</ul>${relButtons(e.rel)}</div>
+      </div>
+      <div class="m-foot">
+        <button class="btn btn-ghost" data-nav="-1" ${idx === 0 ? 'disabled style="opacity:.35"' : ''}>← Назад</button>
+        <span class="count">Событие ${idx + 1} из ${list.length}</span>
+        <button class="btn btn-gold" data-nav="1" ${idx === list.length - 1 ? 'disabled style="opacity:.35"' : ''}>Далее →</button>
+      </div>`;
+    // синхронизируем ленту за окном
+    if (current === 'timeline' && !tl.vertical) {
+      const k = items().findIndex(el => (tl.list[+el.dataset.i] || {}).id === e.id);
+      if (k >= 0) goTo(k);
+    }
+  }
+
+  function openPerson(id) {
+    const p = PEOPLE.find(x => x.id === id); if (!p) return;
+    const role = ROLES[p.role];
+    mState = { type: 'person' };
+    box.style.setProperty('--c', '#d9b25f');
+    content.innerHTML = `
+      <div class="m-hero">
+        <span class="bigglyph">${G(p.g)}</span>
+        <div class="m-date">${role.name.toUpperCase()} · ${p.yrs}</div>
+        <h2>${p.name}</h2>
+        <div class="m-meta"><span>Пометка в деле: ${p.stamp}</span></div>
+      </div>
+      <div class="m-body">
+        <div>${p.bio.map(b => `<p>${b}</p>`).join('')}${p.quote ? `<div class="quote">${p.quote.t}<cite>— ${p.quote.a}</cite></div>` : ''}</div>
+        <div><h4>Кратко</h4><p>${p.short}</p>${relButtons(p.rel)}</div>
+      </div>`;
+    openModal();
+  }
+
+  function openEvidence(id) {
+    const e = EVIDENCE.find(x => x.id === id); if (!e) return;
+    const n = EVIDENCE.indexOf(e) + 1;
+    mState = { type: 'evidence' };
+    box.style.setProperty('--c', '#c9583d');
+    content.innerHTML = `
+      <div class="m-hero">
+        <span class="bigglyph">${G(e.g)}</span>
+        <div class="m-date">УЛИКА № ${String(n).padStart(2, '0')} · ${EV_CATS[e.cat].toUpperCase()}</div>
+        <h2>${e.title}</h2>
+        <div class="m-meta"><span>⌖ ${e.place}</span><span>${e.year}</span></div>
+      </div>
+      <div class="m-body">
+        <div><p>${e.short}</p><p>${e.full}</p></div>
+        <div><h4>На что указывает</h4>
+          <div class="verdict-bars">${Object.entries(BUCKETS).map(([k, b]) => `
+            <div class="vb" style="--c:${b.c}"><label><span>${b.name}</span><b>${e.w[k] ? '●'.repeat(e.w[k]) : '—'}</b></label>
+            <div class="bar"><div style="width:${e.w[k] / 3 * 100}%"></div></div></div>`).join('')}</div>
+          ${relButtons([e.ev])}</div>
+      </div>`;
+    openModal();
+  }
+
+  /* =========================================================
+     ВЕРСИИ И КАРТА
+     ========================================================= */
+  $('#markers').innerHTML = MARKERS.map(m => `
+    <g class="marker" data-m="${m.id}" transform="translate(${m.x} ${m.y})" tabindex="0" role="button" aria-label="${m.title}">
+      <circle class="ring" r="8" fill="none" stroke="${m.c}" stroke-width="2"></circle>
+      <circle class="dot" r="7" fill="${m.c}" stroke="#0a0912" stroke-width="2"></circle>
+    </g>`).join('');
+
+  function showMarker(id) {
+    const m = MARKERS.find(x => x.id === id); if (!m) return;
+    $$('.marker').forEach(g => g.classList.toggle('active', g.dataset.m === id));
+    const info = $('#mapInfo'); info.style.setProperty('--c', m.c);
+    info.innerHTML = `<span class="glyph">${G(m.g)}</span><h3>${m.title}</h3><div class="sub">${m.sub}</div><p>${m.text}</p>
+      ${m.hyp ? `<button class="btn btn-ghost" data-showhyp="${m.hyp}">Открыть версию ↓</button>` : `<p style="color:var(--dim);font-size:.85rem">Метка для ориентира: отдельной версии здесь нет.</p>`}`;
+  }
+
+  $('#hypGrid').innerHTML = HYPS.map(h => `
+    <div class="flip reveal" data-h="${h.id}" style="--c:${h.c}" tabindex="0" role="button" aria-label="Версия: ${h.title}">
+      <div class="flip-inner">
+        <div class="face front">
+          <span class="tag">${h.tag}</span>
+          <span class="glyph big">${G(h.g)}</span>
+          <h3>${h.title}</h3><p>${h.text}</p>
+          <div class="support"><small>Условная поддержка: ${h.supportLabel}</small><div class="bar"><div style="width:${h.support}%"></div></div>
+          <span class="flip-btn">Доводы за и против ↻</span></div>
+        </div>
+        <div class="face back">
+          <span class="tag">${h.title}</span>
+          <h4>Доводы за</h4><ul class="pc pro">${h.pros.map(x => `<li>${x}</li>`).join('')}</ul>
+          <h4>Доводы против</h4><ul class="pc con">${h.cons.map(x => `<li>${x}</li>`).join('')}</ul>
+          <div class="support"><span class="flip-btn">↺ Перевернуть обратно</span></div>
+        </div>
+      </div>
+    </div>`).join('');
+
+  function showHyp(id) {
+    const card = $(`.flip[data-h="${id}"]`); if (!card) return;
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    card.classList.add('highlight', 'in');
+    setTimeout(() => card.classList.add('flipped'), 500);
+    setTimeout(() => card.classList.remove('highlight'), 2600);
+  }
+
+  /* =========================================================
+     ПЕРСОНЫ
+     ========================================================= */
+  let peopleFilter = 'all';
+  (function buildPeopleFilters() {
+    const f = $('#peopleFilters');
+    f.innerHTML = [['all', 'Все', '#d9b25f']].concat(Object.entries(ROLES).map(([k, r]) => [k, r.name, r.c]))
+      .map(([k, n, c]) => `<button class="chip ${k === 'all' ? 'active' : ''}" data-pf="${k}" style="--c:${c}"><i></i>${n}</button>`).join('');
+    f.addEventListener('click', e => {
+      const b = e.target.closest('[data-pf]'); if (!b) return;
+      peopleFilter = b.dataset.pf; $$('.chip', f).forEach(x => x.classList.toggle('active', x === b)); renderPeople();
+    });
+  })();
+  function renderPeople() {
+    $('#peopleGrid').innerHTML = PEOPLE.filter(p => peopleFilter === 'all' || p.role === peopleFilter).map(p => {
+      const n = PEOPLE.indexOf(p) + 1, role = ROLES[p.role];
+      return `<article class="dossier reveal" role="button" tabindex="0" data-p="${p.id}" data-num="ДОСЬЕ № ${String(n).padStart(2, '0')}">
+        <span class="stamp" style="color:${role.c}">${p.stamp}</span>
+        <div class="medal">${G(p.g)}</div>
+        <h3>${p.name}</h3><div class="yrs">${p.yrs}</div><p>${p.short}</p>
+        <span class="open">Открыть досье →</span></article>`;
+    }).join('');
+    observeReveal();
+  }
+
+  /* =========================================================
+     УЛИКИ И ДОСКА РАССЛЕДОВАНИЯ
+     ========================================================= */
+  let evFilter = 'all';
+  (function buildEvFilters() {
+    const f = $('#evFilters');
+    f.innerHTML = [['all', 'Все улики']].concat(Object.entries(EV_CATS))
+      .map(([k, n]) => `<button class="chip ${k === 'all' ? 'active' : ''}" data-ef="${k}"><i></i>${n}</button>`).join('');
+    f.addEventListener('click', e => {
+      const b = e.target.closest('[data-ef]'); if (!b) return;
+      evFilter = b.dataset.ef; $$('.chip', f).forEach(x => x.classList.toggle('active', x === b)); renderEvidence();
+    });
+  })();
+  function renderEvidence() {
+    $('#evGrid').innerHTML = EVIDENCE.filter(e => evFilter === 'all' || e.cat === evFilter).map(e => {
+      const n = EVIDENCE.indexOf(e) + 1;
+      const pts = Object.keys(BUCKETS).filter(k => e.w[k] > 0).sort((a, b) => e.w[b] - e.w[a]);
+      return `<article class="ev reveal" role="button" tabindex="0" data-ev="${e.id}">
+        <span class="glyph">${G(e.g)}</span>
+        <span class="no">УЛИКА № ${String(n).padStart(2, '0')}</span>
+        <h3>${e.title}</h3><p>${e.short}</p>
+        <div class="meta"><span>${EV_CATS[e.cat]}</span><span>${e.year}</span><span>${e.place}</span></div>
+        <div class="points">${pts.map(k => `<b style="--c:${BUCKETS[k].c}">→ ${BUCKETS[k].name.split(' (')[0].split(',')[0]}</b>`).join('')}</div>
+      </article>`;
+    }).join('');
+    observeReveal();
+  }
+
+  $('#boardList').innerHTML = EVIDENCE.map(e => `
+    <label class="clue"><input type="checkbox" value="${e.id}" checked><span class="box"></span>
+      <span><b>${e.title}</b><small>${e.short}</small></span></label>`).join('');
+  $('#verdictBars').innerHTML = Object.entries(BUCKETS).map(([k, b]) => `
+    <div class="vb" id="vb-${k}" style="--c:${b.c}"><label><span>${b.name}</span><b>0%</b></label><div class="bar"><div></div></div></div>`).join('');
+
+  const VERDICTS = {
+    alex: ['Улики указывают на Александрию', 'Вы доверяете античным текстам. Ищите гробницу у затонувшего царского квартала, рядом с храмом Исиды: под водой Восточной гавани или под современным городом.'],
+    tapo: ['Улики указывают на Тапосирис Магна', 'Вас убеждают археологические находки и символика Исиды и Осириса. Следующий шаг — подводные раскопки зоны «Салам-5» и продолжение туннеля.'],
+    lost: ['Улики говорят: гробницы больше нет', 'Войны, цунами и землетрясения могли стереть мавзолей задолго до наших дней. Но пока руины не исследованы до конца, дело не закрыто.']
+  };
+  function updateBoard() {
+    const sel = $$('#boardList input:checked').map(i => EVIDENCE.find(e => e.id === i.value));
+    const sum = { alex: 0, tapo: 0, lost: 0 };
+    sel.forEach(e => Object.keys(sum).forEach(k => { sum[k] += e.w[k]; }));
+    const total = sum.alex + sum.tapo + sum.lost;
+    const pct = {};
+    Object.keys(sum).forEach(k => {
+      pct[k] = total ? Math.round(sum[k] / total * 100) : 0;
+      $(`#vb-${k} b`).textContent = pct[k] + '%';
+      $(`#vb-${k} .bar div`).style.width = pct[k] + '%';
+    });
+    const v = $('#verdict');
+    if (!total) { v.innerHTML = `<h4>Недостаточно улик</h4><p>Отметьте хотя бы одну улику слева, чтобы сформировать вердикт.</p>`; return; }
+    const sorted = Object.keys(pct).sort((a, b) => pct[b] - pct[a]);
+    const close = pct[sorted[0]] - pct[sorted[1]] < 6;
+    v.innerHTML = `<h4>${close ? 'Версии почти равны' : VERDICTS[sorted[0]][0]}</h4><p>${close
+      ? `Ваши улики разделились между версиями «${BUCKETS[sorted[0]].name}» и «${BUCKETS[sorted[1]].name}». Как и в реальном расследовании, без новых находок дело не решить.`
+      : VERDICTS[sorted[0]][1]}</p><p style="margin-top:8px;color:var(--dim);font-size:.8rem">Учтено улик: ${sel.length} из ${EVIDENCE.length}</p>`;
+  }
+  $('#boardList').addEventListener('change', updateBoard);
+  $('#boardAll').addEventListener('click', () => { $$('#boardList input').forEach(i => { i.checked = true; }); updateBoard(); });
+  $('#boardNone').addEventListener('click', () => { $$('#boardList input').forEach(i => { i.checked = false; }); updateBoard(); });
+
+  /* =========================================================
+     ТЕСТ
+     ========================================================= */
+  const qz = { i: 0, score: 0, answered: false };
+  function renderQuiz() {
+    const el = $('#quiz');
+    if (qz.i >= QUIZ.length) {
+      const rank = RANKS.slice().reverse().find(r => qz.score >= r.min);
+      let best = qz.score;
+      try { best = Math.max(qz.score, +(localStorage.getItem('cleoQuizBest') || 0)); localStorage.setItem('cleoQuizBest', best); } catch (err) {}
+      el.innerHTML = `<div class="result"><span class="glyph">${G(rank.g)}</span>
+        <div class="score">${qz.score} / ${QUIZ.length}</div><h3>${rank.t}</h3><p>${rank.d}<br><small style="color:var(--dim)">Лучший результат: ${best} / ${QUIZ.length}</small></p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-gold" id="qRestart">Пройти ещё раз</button><a class="btn btn-ghost" href="#/timeline">К хронологии</a></div></div>`;
+      return;
+    }
+    const q = QUIZ[qz.i]; qz.answered = false;
+    el.innerHTML = `<div class="q-top"><span>Вопрос ${qz.i + 1} из ${QUIZ.length}</span><span>Верных ответов: ${qz.score}</span></div>
+      <div class="q-progress"><div style="width:${qz.i / QUIZ.length * 100}%"></div></div>
+      <h3>${q.q}</h3>
+      <div class="opts">${q.o.map((o, j) => `<button class="opt" data-j="${j}"><span class="l">${'АБВГ'[j]}</span>${o}</button>`).join('')}</div>
+      <div class="explain" id="qExplain">${q.e}</div>
+      <div class="q-actions"><button class="btn btn-gold" id="qNext" style="visibility:hidden">${qz.i === QUIZ.length - 1 ? 'Узнать результат' : 'Следующий вопрос'} →</button></div>`;
+  }
+  $('#quiz').addEventListener('click', e => {
+    const opt = e.target.closest('.opt');
+    if (opt && !qz.answered) {
+      qz.answered = true;
+      const j = +opt.dataset.j, a = QUIZ[qz.i].a;
+      $$('.opt', $('#quiz')).forEach((b, k) => { b.disabled = true; if (k === a) b.classList.add('right'); });
+      if (j === a) qz.score++; else opt.classList.add('wrong');
+      $('#qExplain').classList.add('show');
+      $('#qNext').style.visibility = 'visible'; $('#qNext').focus({ preventScroll: true });
+      $('.q-top span:last-child').textContent = 'Верных ответов: ' + qz.score;
+      return;
+    }
+    if (e.target.closest('#qNext')) { qz.i++; renderQuiz(); return; }
+    if (e.target.closest('#qRestart')) { qz.i = 0; qz.score = 0; renderQuiz(); }
+  });
+
+  /* =========================================================
+     АРХИВ
+     ========================================================= */
+  const srcItem = s => `<div class="src reveal"><div class="when">${s.when}</div><h4>${s.title}</h4><p>${s.p}</p>${s.q ? `<blockquote>«${s.q}»</blockquote>` : ''}</div>`;
+  $('#srcCols').innerHTML = `
+    <div class="src-col"><h3><span class="glyph">${G(0x133DB)}</span>Античные авторы</h3>${SOURCES.ancient.map(srcItem).join('')}</div>
+    <div class="src-col"><h3><span class="glyph">${G(0x13300)}</span>Современные экспедиции</h3>${SOURCES.modern.map(srcItem).join('')}</div>`;
+
+  /* =========================================================
+     ГЛОБАЛЬНЫЕ ОБРАБОТЧИКИ
+     ========================================================= */
+  document.addEventListener('click', e => {
+    const link = e.target.closest('a[href^="#/"]');
+    if (link) { e.preventDefault(); go(link.getAttribute('href').slice(2)); return; }
+    const card = e.target.closest('.tl-card');
+    if (card) { if (drag.moved > 5) { drag.moved = 0; return; } stopTour(); openEvent(card.dataset.id); return; }
+    const rel = e.target.closest('[data-rel]'); if (rel) { openEvent(rel.dataset.rel); return; }
+    const nav = e.target.closest('[data-nav]'); if (nav) { navEvent(+nav.dataset.nav); return; }
+    const dos = e.target.closest('[data-p]'); if (dos) { openPerson(dos.dataset.p); return; }
+    const ev = e.target.closest('[data-ev]'); if (ev) { openEvidence(ev.dataset.ev); return; }
+    const sh = e.target.closest('[data-showhyp]'); if (sh) { showHyp(sh.dataset.showhyp); return; }
+    const fl = e.target.closest('.flip'); if (fl) { fl.classList.toggle('flipped'); return; }
+    const mk = e.target.closest('.marker'); if (mk) { showMarker(mk.dataset.m); return; }
+  });
+
+  document.addEventListener('keydown', e => {
+    const open = modal.classList.contains('open');
+    if (e.key === 'Escape') { if (open) closeModal(); $('#nav').classList.remove('open'); return; }
+    if (open && mState.type === 'event' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); navEvent(e.key === 'ArrowRight' ? 1 : -1); return; }
+    const typing = /INPUT|TEXTAREA/.test((document.activeElement || {}).tagName || '');
+    if (!open && current === 'timeline' && !tl.vertical && !typing && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+      e.preventDefault(); stopTour(); goTo(tl.cur + (e.key === 'ArrowRight' ? 1 : -1)); return;
+    }
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[role="button"]')) {
+      e.preventDefault(); drag.moved = 0; e.target.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    }
+  });
+
+  $('#burger').addEventListener('click', () => $('#nav').classList.toggle('open'));
+
+  const toTop = $('#toTop');
+  toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  window.addEventListener('scroll', () => {
+    toTop.classList.toggle('show', window.scrollY > 600);
+    if (current === 'timeline' && tl.vertical) scheduleTL();
+  }, { passive: true });
+
+  let rTimer = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(rTimer);
+    rTimer = setTimeout(() => {
+      if (window.innerWidth < 640 && !tl.vertical) setView(true);
+      else { buildScrub(); updateTL(); }
+      if (current === 'home') sizeDust();
+    }, 200);
+  });
+
+  /* =========================================================
+     РОУТЕР (страницы через #/hash)
+     ========================================================= */
+  const TITLES = { home:'Главная', timeline:'Хронология', places:'Версии и карта', people:'Действующие лица', evidence:'Улики', quiz:'Тест', sources:'Архив источников' };
+  let current = null;
+  const parseHash = () => { const r = (location.hash.replace(/^#\/?/, '').split('/')[0]) || 'home'; return TITLES[r] ? r : 'home'; };
+  function go(name) {
+    if (!TITLES[name]) name = 'home';
+    try { if (location.hash !== '#/' + name) history.pushState(null, '', '#/' + name); } catch (err) { /* песочница: работаем без истории */ }
+    route(name);
+  }
+  const onHistory = () => { const n = parseHash(); if (n !== current) route(n); };
+  window.addEventListener('popstate', onHistory);
+  function route(forced) {
+    const name = forced && TITLES[forced] ? forced : parseHash();
+    closeModal();
+    $$('.page').forEach(p => p.classList.toggle('active', p.dataset.page === name));
+    $$('#navLinks a').forEach(a => a.classList.toggle('active', a.dataset.route === name));
+    $('#nav').classList.remove('open');
+    document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, 0); document.documentElement.style.scrollBehavior = '';
+    document.title = TITLES[name] + ' — Гробница Клеопатры';
+    current = name;
+    if (name === 'home') { startDust(); countUp(); } else stopDust();
+    if (name !== 'timeline') stopTour();
+    if (name === 'timeline') requestAnimationFrame(() => { buildScrub(); updateTL(); });
+    if (name === 'places' && !$('.marker.active')) showMarker('m-alex');
+    observeReveal();
+  }
+  window.addEventListener('hashchange', onHistory);
+
+  /* ---------- Старт ---------- */
+  if (tl.vertical) { $('#tl').classList.add('vertical'); $('#tlView').textContent = '⇆ Горизонтально'; $('#scrub').style.display = 'none'; }
+  renderTimeline(); renderPeople(); renderEvidence(); updateBoard(); renderQuiz();
+  try { if (!location.hash) history.replaceState(null, '', '#/home'); } catch (err) {}
+  route();
+})();
+</script>
+</body>
+</html>
